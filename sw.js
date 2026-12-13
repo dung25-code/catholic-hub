@@ -1,8 +1,8 @@
 // Catholic Hub – service worker: cho phép mở app khi không có mạng.
 // Khi sửa nội dung web, hãy tăng số phiên bản bên dưới để người dùng nhận bản mới.
-const VERSION = "catholic-hub-v1";
+const VERSION = "catholic-hub-v2";
 const SHELL = [
-  "/", "/index.html", "/style.css", "/script.js", "/data.js", "/data-vn.js", "/chat-data.js",
+  "/", "/index.html", "/style.css", "/script.js", "/data.js", "/data-vn.js", "/chat-data.js", "/map-data.js", "/map.js",
   "/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/favicon-32.png",
 ];
 

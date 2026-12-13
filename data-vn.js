@@ -362,3 +362,52 @@ const HOURS = [
     y: "Xét mình, phó thác đêm nghỉ trong tay Chúa và kết thúc ngày sống.",
     parts: "Xét mình · Thánh thi · Thánh vịnh · Lời Chúa · Thánh ca Simêon (Nunc dimittis) · Lời nguyện · Kinh kính Đức Mẹ" },
 ];
+
+// ---------- BẢN ĐỒ: tọa độ tòa giám mục (vĩ độ, kinh độ) ----------
+const DIO_GEO = {
+  hanoi: [21.0287, 105.8489], haiphong: [20.858, 106.684], bacninh: [21.186, 106.076], langson: [21.853, 106.761],
+  hunghoa: [21.138, 105.505], buichu: [20.30, 106.36], thaibinh: [20.446, 106.336], phatdiem: [20.090, 106.083],
+  thanhhoa: [19.807, 105.776], vinh: [18.75, 105.67], hatinh: [18.35, 105.90],
+  hue: [16.463, 107.590], danang: [16.067, 108.221], quinhon: [13.776, 109.223], kontum: [14.355, 108.0],
+  banmethuot: [12.679, 108.04], nhatrang: [12.246, 109.19], dalat: [11.937, 108.437], phanthiet: [10.928, 108.102],
+  xuanloc: [10.94, 107.24], baria: [10.50, 107.17], phucuong: [10.98, 106.65], saigon: [10.7798, 106.699],
+  mytho: [10.36, 106.36], vinhlong: [10.25, 105.97], cantho: [10.033, 105.78], longxuyen: [10.386, 105.435]
+};
+
+// ---------- CHỦ CHĂN HIỆN NAY ----------
+// Nguồn: GCatholic.org (cập nhật 13/12/2026), Vatican News, HĐGM Việt Nam.
+// r: tgm = Tổng Giám mục chính tòa · gm = Giám mục chính tòa · pho = Giám mục phó · pt = Giám mục phụ tá
+//    gqtt = Giám quản Tông tòa · hu = nghỉ hưu (danh dự) · hy = Hồng y (nghỉ hưu)
+// Ảnh chân dung (tùy chọn): đặt file icons/bishops/<mã>.jpg – mã = tên không dấu, nối bằng gạch ngang
+// ví dụ "giuse-vu-van-thien.jpg". Không có ảnh thì web tự hiện huy hiệu chữ cái.
+const BISHOPS_UPDATED = "13/12/2026";
+const DIO_BISHOPS = {
+  hanoi: [{ n: "Giuse Vũ Văn Thiên", r: "tgm" }, { n: "Giuse Vũ Công Viện", r: "pt" }, { n: "Phêrô Nguyễn Văn Nhơn", r: "hy" }, { n: "Giuse Ngô Quang Kiệt", r: "hu", tgm: true }],
+  bacninh: [{ n: "Giuse Đỗ Quang Khang", r: "gm" }, { n: "Cosma Hoàng Văn Đạt, SJ", r: "hu" }],
+  buichu: [{ n: "Tôma Vũ Đình Hiệu", r: "gm" }],
+  hatinh: [{ n: "Louis Nguyễn Anh Tuấn", r: "gm" }, { n: "Phaolô Nguyễn Thái Hợp, OP", r: "hu" }],
+  haiphong: [{ n: "Vinhsơn Nguyễn Văn Bản", r: "gm" }],
+  hunghoa: [{ n: "Đaminh Hoàng Minh Tiến", r: "gm" }, { n: "Phaolô Nguyễn Quang Đĩnh", r: "pt" }, { n: "Gioan Maria Vũ Tất", r: "hu" }],
+  langson: [{ n: "Giuse Châu Ngọc Tri", r: "gm" }],
+  phatdiem: [{ n: "Phêrô Kiều Công Tùng", r: "gm" }, { n: "Giuse Nguyễn Văn Yến", r: "hu" }],
+  thaibinh: [{ n: "Đaminh Đặng Văn Cầu", r: "gm" }, { n: "Phêrô Nguyễn Văn Đệ, SDB", r: "hu" }],
+  thanhhoa: [{ n: "Giuse Nguyễn Đức Cường", r: "gm" }],
+  vinh: [{ n: "Anphong Nguyễn Hữu Long, PSS", r: "gm" }, { n: "Phêrô Nguyễn Văn Viên", r: "pt" }],
+  hue: [{ n: "Giuse Đặng Đức Ngân", r: "tgm" }, { n: "Giuse Nguyễn Chí Linh", r: "hu", tgm: true }, { n: "Phanxicô Xaviê Lê Văn Hồng", r: "hu", tgm: true }],
+  banmethuot: [{ n: "Gioan Baotixita Nguyễn Huy Bắc", r: "gm" }],
+  danang: [{ n: "Giuse Đặng Đức Ngân", r: "gqtt", tgm: true }],
+  kontum: [{ n: "Aloisiô Nguyễn Hùng Vị", r: "gm" }, { n: "Micae Hoàng Đức Oanh", r: "hu" }],
+  nhatrang: [{ n: "Giuse Huỳnh Văn Sỹ", r: "gm" }, { n: "Giuse Võ Đức Minh", r: "hu" }],
+  quinhon: [{ n: "Matthêô Nguyễn Văn Khôi", r: "gm" }, { n: "Gioan Baotixita Nguyễn Quốc Hưng", r: "pho" }],
+  saigon: [{ n: "Giuse Nguyễn Năng", r: "tgm" }, { n: "Giuse Bùi Công Trác", r: "pt" }, { n: "Gioan Baotixita Nguyễn Quang Tuyến", r: "pt" }],
+  baria: [{ n: "Emmanuel Nguyễn Hồng Sơn", r: "gm" }, { n: "Tôma Nguyễn Văn Trâm", r: "hu" }],
+  cantho: [{ n: "Phêrô Lê Tấn Lợi", r: "gm" }, { n: "Stêphanô Tri Bửu Thiên", r: "hu" }],
+  dalat: [{ n: "Đaminh Nguyễn Văn Mạnh", r: "gm" }, { n: "Antôn Vũ Huy Chương", r: "hu" }],
+  longxuyen: [{ n: "Giuse Trần Văn Toản", r: "gm" }],
+  mytho: [{ n: "Phêrô Nguyễn Văn Khảm", r: "gm" }],
+  phanthiet: [{ n: "Giuse Đỗ Mạnh Hùng", r: "gm" }],
+  phucuong: [{ n: "Giuse Nguyễn Tấn Tước", r: "gm" }, { n: "Phêrô Trần Đình Tứ", r: "hu" }],
+  vinhlong: [{ n: "Phêrô Huỳnh Văn Hai", r: "gm" }],
+  xuanloc: [{ n: "Gioan Đỗ Văn Ngân", r: "gm" }, { n: "Đaminh Nguyễn Tuấn Anh", r: "pt" }, { n: "Đaminh Nguyễn Chu Trinh", r: "hu" }, { n: "Giuse Đinh Đức Đạo", r: "hu" }]
+};
+const DIO_NOTE = { danang: "Giáo phận Đà Nẵng hiện trống tòa (từ 21/9/2023). Đức Tổng Giám mục Giuse Đặng Đức Ngân (Huế) làm Giám quản Tông tòa." };

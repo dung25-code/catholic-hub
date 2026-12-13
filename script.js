@@ -752,6 +752,7 @@ function renderSheet() {
   $("sheetTitle").textContent = x.title;
   $("sheetChips").innerHTML = x.chips.map((c) => `<span>${esc2(c)}</span>`).join("");
   $("sheetBody").innerHTML = x.body;
+  if (window.fillCatPhotos) fillCatPhotos($("sheetBody"));
   $("sheetBody").scrollTop = 0;
   $("sheetPrev").disabled = i <= 0;
   $("sheetNext").disabled = i >= list.length - 1;
@@ -1025,7 +1026,7 @@ function buildDiocese(d) {
   const facts = [["Giáo tỉnh", d.prov], ["Nhà thờ chính tòa", d.cat], ["Bổn mạng giáo phận", d.pat || "Đang cập nhật"], ["Khu vực", d.area], ["Thành lập", d.date || String(d.y)]];
   return { color: PROV_COLOR[d.prov], icon: "⛪", eyebrow: `${type} · Giáo tỉnh ${d.prov}`, title: `${type} ${d.n}`,
     chips: [`Thành lập ${d.y}`, `${new Date().getFullYear() - d.y} năm`].concat(kids.length ? [`${kids.length} giáo phận con`] : []),
-    body: sec("LỊCH SỬ HÌNH THÀNH", story) + sec("ĐIỂM ĐẶC BIỆT", d.note, 60) +
+    body: (window.catPhotoHTML ? catPhotoHTML(d) : "") + sec("LỊCH SỬ HÌNH THÀNH", story) + (window.bishopsHTML ? bishopsHTML(d) : "") + sec("ĐIỂM ĐẶC BIỆT", d.note, 60) +
       (d.pat ? `<section class="sheet__sec" style="animation-delay:90ms"><h4>BỔN MẠNG GIÁO PHẬN</h4><div class="patron-box"><span>🙏</span><div><b>${esc2(d.pat)}</b>${PATRON_LINK[d.pat] ? `<button class="sheet__more" data-patron="${esc2(d.pat)}">${PATRON_LINK[d.pat].info ? "Đọc về bổn mạng" : "Tìm hiểu về bổn mạng"} →</button>` : ""}</div></div></section>` : "") +
       `<section class="sheet__sec" style="animation-delay:120ms"><h4>THÔNG TIN</h4><div class="sheet__facts">${facts.map(([k, v]) => `<div><small>${k}</small><b>${esc2(v)}</b></div>`).join("")}</div></section>` +
       (parent ? `<section class="sheet__sec" style="animation-delay:160ms"><h4>GIÁO PHẬN MẸ</h4><div class="sheet__chipline"><button data-dio="${parent.id}">⬆ ${parent.n} (${parent.y})</button></div></section>` : "") +
@@ -1057,13 +1058,14 @@ $("provTabs").addEventListener("click", (e) => {
   dioProv = b.dataset.prov;
   if (!$("dioTree").hidden) $("dioView").querySelector('[data-view="grid"]').click();
   renderDioceses();
+  if (window.mapFilterProv) mapFilterProv(dioProv);
 });
 $("dioView").addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b) return;
   $("dioView").querySelectorAll("button").forEach((x) => x.classList.toggle("active", x === b));
-  const tree = b.dataset.view === "tree";
-  $("dioTree").hidden = !tree; $("dioGrid").hidden = tree;
-  if (tree) renderTree();
+  const v = b.dataset.view;
+  $("dioTree").hidden = v !== "tree"; $("dioGrid").hidden = v !== "grid"; $("vnMap").hidden = v !== "map";
+  if (v === "tree") renderTree();
 });
 $("dioGrid").addEventListener("click", (e) => { const b = e.target.closest(".dio"); if (!b) return; openSheet(dioList, +b.dataset.i, buildDiocese); });
 const openDioById = (id) => { const all = [...DIOCESES].sort((a, b) => a.y - b.y); openSheet(all, all.findIndex((d) => d.id === id), buildDiocese); };

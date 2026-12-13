@@ -217,7 +217,8 @@
         <div class="eras reveal" id="eraTabs"></div>
         <div class="era-panel" id="eraPanel"></div>
 
-        <h3 class="sub-title reveal">27 giáo phận</h3>
+        <h3 class="sub-title reveal">Bản đồ 27 giáo phận</h3>
+        <p class="sub-lead reveal">Mỗi điểm sáng là một tòa giám mục. Kéo thanh thời gian hoặc bấm ▶ để xem các giáo phận lần lượt ra đời từ năm 1659 đến hôm nay.</p>
         <div class="dio-tools reveal">
           <div class="seg seg--small" id="provTabs">
             <button class="active" data-prov="all">Tất cả</button>
@@ -226,13 +227,42 @@
             <button data-prov="TP. Hồ Chí Minh">Giáo tỉnh TP.HCM</button>
           </div>
           <div class="seg seg--small" id="dioView">
-            <button class="active" data-view="grid">▦ Danh sách</button>
+            <button class="active" data-view="map">🗺 Bản đồ</button>
+            <button data-view="grid">▦ Danh sách</button>
             <button data-view="tree">🌳 Cây phả hệ</button>
           </div>
         </div>
-        <div class="dioceses" id="dioGrid"></div>
+        <div class="vnmap reveal" id="vnMap">
+          <div class="vnmap__stage">
+            <svg id="vnSvg" role="group" aria-label="Bản đồ các giáo phận Công giáo Việt Nam"></svg>
+            <div class="vnmap__tip" id="mapTip" role="tooltip" hidden></div>
+            <div class="vnmap__regions" id="mapRegions" aria-label="Phóng tới vùng">
+              <button class="active" data-r="all">Toàn quốc</button><button data-r="bac">Miền Bắc</button><button data-r="trung">Miền Trung</button><button data-r="nam">Miền Nam</button><button data-r="bien">Biển đảo</button>
+            </div>
+            <div class="vnmap__zoom">
+              <button data-z="in" aria-label="Phóng to">+</button><button data-z="out" aria-label="Thu nhỏ">−</button><button data-z="reset" aria-label="Xem toàn quốc">⟲</button>
+            </div>
+            <div class="vnmap__legend">
+              <span style="--pc:#b3261e"><i></i>Giáo tỉnh Hà Nội</span>
+              <span style="--pc:#6b3fa0"><i></i>Giáo tỉnh Huế</span>
+              <span style="--pc:#1f3a8a"><i></i>Giáo tỉnh TP.HCM</span>
+              <span class="lg-tgp"><i></i>Tòa Tổng Giám mục</span>
+            </div>
+            <div class="vnmap__hint">Giữ <kbd>Ctrl</kbd> + cuộn chuột để phóng to</div>
+          </div>
+          <aside class="vnmap__panel" id="mapPanel" aria-live="polite"></aside>
+          <div class="vnmap__time">
+            <button class="vnmap__play" id="mapPlay" aria-label="Phát dòng thời gian">▶</button>
+            <div class="vnmap__slider">
+              <input type="range" id="mapYear" min="1659" max="2026" step="1" aria-label="Chọn năm">
+              <div class="vnmap__ticks" id="mapTicks"></div>
+            </div>
+            <div class="vnmap__year"><b id="mapYearLabel">2026</b><span id="mapYearInfo"></span></div>
+          </div>
+        </div>
+        <div class="dioceses" id="dioGrid" hidden></div>
         <div class="dio-tree" id="dioTree" hidden></div>
-        <p class="tap-hint">👆 Bấm vào mỗi giáo phận để xem lịch sử hình thành, giáo phận mẹ và các giáo phận con</p>
+        <p class="tap-hint">👆 Bấm một điểm để xem chủ chăn & nhà thờ chính tòa · bấm đúp (hoặc nút “Lịch sử & chi tiết”) để đọc lịch sử hình thành</p>
       </div>
     </section>
 
@@ -514,6 +544,8 @@
   <script src="data.js"></script>
   <script src="chat-data.js"></script>
   <script src="data-vn.js"></script>
+  <script src="map-data.js"></script>
   <script src="script.js"></script>
+  <script src="map.js"></script>
 </body>
 </html>
