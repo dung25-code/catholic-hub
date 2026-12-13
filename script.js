@@ -244,8 +244,10 @@ document.querySelectorAll(".tab").forEach((t) =>
     document.querySelectorAll(".prayer").forEach((x) => x.classList.remove("active"));
     t.classList.add("active");
     $(t.dataset.tab).classList.add("active");
+    t.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
   })
 );
+{ const at = document.querySelector("#prayers .tab.active"); if (at) { const box = at.parentElement; requestAnimationFrame(() => { box.scrollLeft = at.offsetLeft - box.offsetLeft - (box.clientWidth - at.offsetWidth) / 2; }); } }
 $("copyPrayer").addEventListener("click", async () => {
   const p = document.querySelector(".prayer.active");
   const text = p.querySelector("h3").textContent + "\n" + p.querySelector("p").textContent.replace(/\s+/g, " ").trim();
@@ -286,77 +288,17 @@ const MYSTERIES = {
 };
 // CN: Mừng · T2: Vui · T3: Thương · T4: Mừng · T5: Sáng · T6: Thương · T7: Vui
 const BY_DAY = ["Năm Sự Mừng", "Năm Sự Vui", "Năm Sự Thương", "Năm Sự Mừng", "Năm Sự Sáng", "Năm Sự Thương", "Năm Sự Vui"];
-const store = {
-  get() { try { return JSON.parse(localStorage.getItem("rosary") || "null"); } catch { return null; } },
-  set(v) { try { localStorage.setItem("rosary", JSON.stringify(v)); } catch {} },
-};
-let R = store.get();
-const todayKey = fmt(todayReal);
-if (!R || R.day !== todayKey) R = { day: todayKey, set: BY_DAY[todayReal.getDay()], mys: 0, count: 0, done: false };
-
-// Vẽ 10 hạt quanh vòng tròn
-const beads = $("beads");
-beads.innerHTML = `<div class="beads__center"><svg viewBox="0 0 40 60"><rect x="16" y="0" width="8" height="60" rx="2"/><rect x="2" y="14" width="36" height="8" rx="2"/></svg></div>`;
-for (let i = 0; i < 10; i++) {
-  const a = (i / 10) * Math.PI * 2 - Math.PI / 2;
-  const b = document.createElement("span");
-  b.className = "bead";
-  b.style.left = 110 + Math.cos(a) * 90 + "px";
-  b.style.top = 110 + Math.sin(a) * 90 + "px";
-  beads.appendChild(b);
-}
-
-function renderRosary() {
-  $("mysTitle").textContent = R.set;
-  $("mysTabs").innerHTML = Object.keys(MYSTERIES).map((k) => `<button class="${k === R.set ? "active" : ""}" data-set="${k}">${k.replace("Năm ", "")}</button>`).join("");
-  $("mysList").innerHTML = MYSTERIES[R.set].map((m, i) =>
-    `<li class="${R.done || i < R.mys ? "done" : i === R.mys ? "current" : ""}" data-i="${i}">${m}</li>`).join("");
-  const counter = document.querySelector(".counter");
-  counter.classList.toggle("finished", R.done);
-  if (R.done) {
-    $("cStep").textContent = "Đã hoàn thành";
-    $("cMys").textContent = "Tạ ơn Chúa! Bạn đã lần xong năm mầu nhiệm.";
-  } else {
-    $("cStep").textContent = `Mầu nhiệm thứ ${R.mys + 1}`;
-    $("cMys").textContent = MYSTERIES[R.set][R.mys];
-  }
-  $("cCount").textContent = R.count;
-  beads.querySelectorAll(".bead").forEach((b, i) => b.classList.toggle("on", i < R.count));
-  store.set(R);
-}
-function nextBead() {
-  if (R.done) return;
-  R.count++;
-  if (R.count >= 10) {
-    renderRosary();
-    setTimeout(() => {
-      R.count = 0; R.mys++;
-      if (R.mys >= 5) { R.done = true; R.mys = 4; toast("Tạ ơn Chúa – đã lần xong chuỗi hạt!"); }
-      else toast(`Kinh Sáng Danh · Sang mầu nhiệm thứ ${R.mys + 1}`);
-      renderRosary();
-    }, 500);
-    return;
-  }
-  renderRosary();
-}
-$("beadNext").addEventListener("click", nextBead);
-beads.addEventListener("click", nextBead);
-$("beadReset").addEventListener("click", () => { R.mys = 0; R.count = 0; R.done = false; renderRosary(); });
-$("mysTabs").addEventListener("click", (e) => {
-  const b = e.target.closest("button"); if (!b) return;
-  R = { ...R, set: b.dataset.set, mys: 0, count: 0, done: false };
-  renderRosary();
-});
-$("mysList").addEventListener("click", (e) => {
-  const li = e.target.closest("li"); if (!li) return;
-  R.mys = +li.dataset.i; R.count = 0; R.done = false; renderRosary();
-});
-document.addEventListener("keydown", (e) => {
-  if (e.code !== "Space" || /INPUT|TEXTAREA|BUTTON/.test(document.activeElement.tagName)) return;
-  const r = $("rosary").getBoundingClientRect();
-  if (r.top < innerHeight * 0.6 && r.bottom > innerHeight * 0.3) { e.preventDefault(); nextBead(); }
-});
-renderRosary();
+// Bảng các mầu nhiệm trong mục Kinh căn bản
+(() => {
+  const grid = $("mysGrid"); if (!grid) return;
+  const DAYS = { "Năm Sự Vui": "Thứ Hai, Thứ Bảy", "Năm Sự Sáng": "Thứ Năm", "Năm Sự Thương": "Thứ Ba, Thứ Sáu", "Năm Sự Mừng": "Thứ Tư, Chúa Nhật" };
+  const todaySet = BY_DAY[todayReal.getDay()];
+  $("mysToday").innerHTML = `Hôm nay (${WEEKDAY[todayReal.getDay()]}) suy ngắm <b>${todaySet}</b>.`;
+  const ORD = ["Thứ nhất", "Thứ hai", "Thứ ba", "Thứ bốn", "Thứ năm"];
+  grid.innerHTML = Object.entries(MYSTERIES).map(([k, list]) => `<section class="mys-set ${k === todaySet ? "is-today" : ""}">
+    <h4>${k}${k === todaySet ? ' <span class="mys-set__tag">Hôm nay</span>' : ""}</h4><small>${DAYS[k]}</small>
+    <ol>${list.map((m, i) => `<li><i>${ORD[i]} thì ngắm:</i> ${m}</li>`).join("")}</ol></section>`).join("");
+})();
 
 // ---------- Giao diện chung ----------
 $("year").textContent = new Date().getFullYear();
@@ -406,7 +348,7 @@ function addGlow(nodes) {
     });
   });
 }
-addGlow(document.querySelectorAll(".season, .link-card, .today__card, .rosary__left, .counter"));
+addGlow(document.querySelectorAll(".season, .link-card, .today__card"));
 showFeasts();
 
 // Thông báo nhỏ
@@ -756,7 +698,8 @@ function renderSheet() {
   $("sheetBody").scrollTop = 0;
   $("sheetPrev").disabled = i <= 0;
   $("sheetNext").disabled = i >= list.length - 1;
-  sheet.dataset.share = x.share;
+  sheet.dataset.share = x.share || "";
+  sheet.classList.toggle("sheet--form", !!x.form);
 }
 function closeSheet() {
   if (sheet.hidden) return;
@@ -1332,7 +1275,7 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !chat.hi
 // =========================================================
 const PAGES = {
   about: { color: "#8a6a3a", icon: "✝", eyebrow: "Catholic Hub", title: "Giới thiệu", chips: ["Miễn phí", "Không quảng cáo"],
-    body: `<section class="sheet__sec"><p><b>Catholic Hub</b> là trang web giúp người Công giáo Việt Nam sống đức tin mỗi ngày: xem lịch phụng vụ, đọc kinh, lần hạt Mân Côi, tìm hiểu hạnh các thánh, lịch sử Giáo hội Việt Nam, Kinh Phụng Vụ, tin tức và hỏi đáp về hôn nhân, đời sống đức tin.</p></section>
+    body: `<section class="sheet__sec"><p><b>Catholic Hub</b> là trang web giúp người Công giáo Việt Nam sống đức tin mỗi ngày: xem lịch phụng vụ, đọc kinh và các kinh lần chuỗi Mân Côi, tìm hiểu hạnh các thánh, lịch sử Giáo hội Việt Nam, Kinh Phụng Vụ, tin tức và hỏi đáp về hôn nhân, đời sống đức tin.</p></section>
       <section class="sheet__sec"><h4>NGƯỜI THỰC HIỆN</h4><p>Hoàng Anh Dũng – sinh viên Kỹ thuật Máy tính, Đại học Đông Á (Đà Nẵng).</p></section>
       <section class="sheet__sec"><h4>NGUỒN THAM KHẢO</h4><ul class="sheet__list"><li>Lịch phụng vụ Việt Nam, Giáo lý Hội Thánh Công giáo, Bộ Giáo luật 1983</li><li>Danh sách 117 Thánh Tử đạo của Tòa Thánh; Hội Đồng Giám Mục Việt Nam; trang web các giáo phận</li><li>Vatican News tiếng Việt, GCatholic</li></ul></section>
       <section class="sheet__sec"><div class="sheet__fact"><b>🙏</b><p>Nội dung mang tính tham khảo và có thể còn sai sót. Nếu bạn phát hiện lỗi, xin góp ý qua email <b>anhdung260405@gmail.com</b>. Mọi trường hợp cụ thể (hôn phối, bí tích…) xin hỏi ý kiến cha xứ.</p></div></section>`,
@@ -1340,7 +1283,9 @@ const PAGES = {
   privacy: { color: "#2e7d4f", icon: "🔒", eyebrow: "Catholic Hub", title: "Quyền riêng tư", chips: ["Không cần đăng ký"],
     body: `<section class="sheet__sec"><ul class="sheet__list">
       <li><b>Không cần tài khoản</b>, không thu thập họ tên, email hay số điện thoại của bạn.</li>
-      <li>Tiến độ lần hạt và một vài tùy chọn được lưu <b>ngay trên thiết bị của bạn</b>, không gửi đi đâu.</li>
+      <li>Một vài tùy chọn được lưu <b>ngay trên thiết bị của bạn</b>, không gửi đi đâu.</li>
+      <li>Sổ ý nguyện, hành trình 40 ngày, thánh bổn mạng và giờ nhắc cũng chỉ lưu <b>trên thiết bị của bạn</b>. Trang Xét mình không lưu gì cả.</li>
+      <li>Web dùng <b>Vercel Web Analytics</b> để đếm lượt xem trang một cách ẩn danh (không dùng cookie, không nhận diện cá nhân), giúp biết mục nào hữu ích để phát triển tiếp.</li>
       <li><b>Vị trí</b> chỉ được dùng khi bạn bấm “Nhà thờ gần tôi”, để Google Maps hiển thị bản đồ; web không lưu vị trí.</li>
       <li><b>Trợ lý AI</b>: câu hỏi bạn gõ được gửi tới máy chủ của web và dịch vụ AI (Anthropic) để tạo câu trả lời; web không lưu lại lịch sử trò chuyện. Xin đừng nhập thông tin cá nhân nhạy cảm.</li>
       <li>Bản đồ (Google Maps), phông chữ (Google Fonts) và tin tức (Vatican News, HĐGMVN, i-catholic) do các bên đó cung cấp; khi dùng, chính sách riêng tư của họ được áp dụng.</li>
@@ -1374,3 +1319,68 @@ try { if (!sessionStorage.getItem("ch-nudge")) setTimeout(() => { if (chat.hidde
 nudge.addEventListener("click", (e) => { if (e.target.closest(".nudge__x")) hideNudge(true); else openChat(); });
 
 
+
+// =========================================================
+// GÓP Ý · BÁO LỖI
+// =========================================================
+const FB_MAIL = "anhdung260405@gmail.com";
+const FB_AREAS = ["Hôm nay", "Lễ trọng", "Các thánh", "Bản đồ giáo phận", "Phụng vụ", "Kinh nguyện", "Lộc Thánh", "Giáo xứ", "Tin tức", "Trợ lý hỏi đáp", "Giao diện chung", "Khác"];
+function buildFeedback() {
+  return {
+    color: "#8a6a3a", icon: "✉️", eyebrow: "CÙNG XÂY DỰNG CATHOLIC HUB", title: "Góp ý · Báo lỗi", chips: ["Mất khoảng 1 phút"], form: true,
+    body: `<form class="fb" id="fbForm" novalidate>
+      <p class="fb__lead">Bạn gặp lỗi, thấy nội dung chưa đúng hay có ý tưởng giúp web tốt hơn? Hãy cho mình biết nhé 🙏</p>
+      <fieldset class="fb__types"><legend>Bạn muốn gửi</legend>
+        <label><input type="radio" name="type" value="bug" checked><span>🐞 Báo lỗi</span></label>
+        <label><input type="radio" name="type" value="idea"><span>💡 Góp ý tính năng</span></label>
+        <label><input type="radio" name="type" value="content"><span>📖 Sai nội dung</span></label>
+        <label><input type="radio" name="type" value="other"><span>✉️ Khác</span></label>
+      </fieldset>
+      <label class="fb__field"><span>Mục liên quan</span>
+        <select name="area">${FB_AREAS.map((a) => `<option>${a}</option>`).join("")}</select></label>
+      <label class="fb__field"><span>Nội dung <b>*</b></span>
+        <textarea name="message" rows="5" maxlength="4000" required placeholder="Ví dụ: Ở mục Lễ trọng, bấm vào lễ Phục Sinh thì bảng không mở được trên điện thoại Samsung…"></textarea>
+        <small class="fb__hint" id="fbCount">Tối thiểu 10 ký tự</small></label>
+      <div class="fb__row">
+        <label class="fb__field"><span>Tên của bạn</span><input name="name" maxlength="80" autocomplete="name" placeholder="Không bắt buộc"></label>
+        <label class="fb__field"><span>Email / SĐT để phản hồi</span><input name="contact" maxlength="120" autocomplete="email" placeholder="Không bắt buộc"></label>
+      </div>
+      <label class="fb__check"><input type="checkbox" name="device" checked> Gửi kèm thông tin thiết bị (trình duyệt, kích thước màn hình) để dễ tìm lỗi</label>
+      <input class="fb__hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="fb__err" id="fbErr" role="alert" hidden></p>
+      <button type="submit" class="btn btn--gold fb__send">Gửi góp ý <span class="btn__arrow">➤</span></button>
+      <p class="fb__note">Thông tin chỉ dùng để cải thiện Catholic Hub, không chia sẻ cho ai khác.</p>
+    </form>`
+  };
+}
+function openFeedback() { openSheet(["feedback"], 0, buildFeedback); }
+document.addEventListener("click", (e) => { if (e.target.closest("[data-feedback]")) { e.preventDefault(); openFeedback(); } });
+$("sheetBody").addEventListener("input", (e) => {
+  if (e.target.name === "message") { const n = e.target.value.trim().length; $("fbCount").textContent = n < 10 ? `Tối thiểu 10 ký tự (${n}/10)` : `${n}/4000 ký tự`; }
+});
+$("sheetBody").addEventListener("submit", async (e) => {
+  const f = e.target.closest("#fbForm"); if (!f) return;
+  e.preventDefault();
+  const fd = new FormData(f), err = $("fbErr"), btn = f.querySelector(".fb__send");
+  const data = Object.fromEntries(fd.entries());
+  data.message = (data.message || "").trim();
+  if (data.message.length < 10) { err.textContent = "Bạn viết thêm một chút nội dung nhé (ít nhất 10 ký tự)."; err.hidden = false; f.message.focus(); return; }
+  if (data.device) Object.assign(data, { page: location.href, ua: navigator.userAgent, screen: `${screen.width}×${screen.height} (cửa sổ ${innerWidth}×${innerHeight})`, when: new Date().toLocaleString("vi-VN") });
+  delete data.device;
+  err.hidden = true; btn.disabled = true; btn.innerHTML = 'Đang gửi… <span class="btn__arrow">⏳</span>';
+  const done = (html) => { f.outerHTML = `<div class="fb-done">${html}<button type="button" class="btn btn--outline btn--small" data-close>Đóng</button></div>`; };
+  try {
+    const r = await fetch("/api/feedback", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+    if (r.ok) return done(`<div class="fb-done__icon">🙏</div><h4>Cảm ơn bạn rất nhiều!</h4><p>Góp ý đã được gửi tới nhóm phát triển. Chúc bạn một ngày bình an trong Chúa.</p>`);
+    if (r.status === 429 || r.status === 400) { const j = await r.json().catch(() => ({})); throw Object.assign(new Error(j.error || "Không gửi được"), { show: true }); }
+    throw new Error("fallback");
+  } catch (ex) {
+    if (ex.show) { err.textContent = ex.message; err.hidden = false; btn.disabled = false; btn.innerHTML = 'Gửi góp ý <span class="btn__arrow">➤</span>'; return; }
+    // Chưa có máy chủ nhận góp ý (hoặc lỗi mạng): mở ứng dụng email với nội dung đã điền
+    const t = { bug: "Báo lỗi", idea: "Góp ý tính năng", content: "Sai nội dung", other: "Khác" }[data.type] || "Góp ý";
+    const lines = [`Loại: ${t}`, `Mục: ${data.area}`, data.name ? `Tên: ${data.name}` : "", data.contact ? `Liên hệ: ${data.contact}` : "", "", data.message, "", data.ua ? `— Thiết bị: ${data.screen} · ${data.ua}` : ""].filter((l, i, a) => l || a[i - 1]);
+    const url = `mailto:${FB_MAIL}?subject=${encodeURIComponent(`[Catholic Hub] ${t} – ${data.area}`)}&body=${encodeURIComponent(lines.join("\n").slice(0, 1800))}`;
+    location.href = url;
+    done(`<div class="fb-done__icon">✉️</div><h4>Gửi qua email</h4><p>Ứng dụng email đã được mở với nội dung bạn vừa điền. Bạn chỉ cần bấm <b>Gửi</b>.</p><p class="fb__note">Nếu email không tự mở, hãy gửi tới <a href="mailto:${FB_MAIL}">${FB_MAIL}</a>.</p>`);
+  }
+});

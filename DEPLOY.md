@@ -71,3 +71,25 @@ Vào **search.google.com/search-console** → thêm địa chỉ web → làm th
 
 ## (Tùy chọn) Tên miền riêng
 Mua tên miền (vd. `catholichub.vn`) → Vercel: **Settings → Domains → Add** → làm theo hướng dẫn trỏ DNS.
+
+## Nhận Góp ý · Báo lỗi (tùy chọn)
+
+Nút **Góp ý · Báo lỗi** ở chân trang mở một bảng điền. Mỗi góp ý được tạo thành một **Issue** trong kho GitHub riêng tư của bạn.
+Chưa cài đặt thì góp ý được gửi qua ứng dụng email của người dùng tới anhdung260405@gmail.com.
+
+1. Tạo kho GitHub **Private** tên `catholic-hub-feedback`.
+2. GitHub → Settings → Developer settings → Personal access tokens → **Fine-grained tokens** → Generate new token:
+   - Repository access: **Only select repositories** → chọn `catholic-hub-feedback`
+   - Permissions → Repository permissions → **Issues: Read and write**
+3. Vercel → dự án catholic-hub → Settings → Environment Variables, thêm:
+   - `FEEDBACK_GITHUB_TOKEN` = token vừa tạo
+   - `FEEDBACK_REPO` = `dung25-code/catholic-hub-feedback`
+4. Deployments → Redeploy. Bật **Watch** cho kho góp ý để nhận email khi có góp ý mới.
+
+## Thống kê truy cập (Vercel Web Analytics)
+
+Vercel → dự án catholic-hub → tab **Analytics** → **Enable**. Sau lần triển khai kế tiếp, bạn xem được số lượt xem, trang được xem nhiều, quốc gia, thiết bị… (ẩn danh, không cookie).
+
+## Lời Chúa hằng ngày
+
+`api/readings.js` lấy tên ngày phụng vụ, số chương câu và câu chủ đề của các bài đọc từ trang *Lời Chúa hằng ngày* của Vatican News tiếng Việt. Toàn văn mở trực tiếp trên Vatican News. Không cần cấu hình gì thêm.

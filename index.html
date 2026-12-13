@@ -31,6 +31,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cinzel:wght@500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="fx.css" />
+  <link rel="stylesheet" href="features.css" />
+  <script>try{var t=localStorage.getItem("ch-theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}</script>
 </head>
 <body>
   <div class="preloader" id="preloader" aria-hidden="true">
@@ -47,12 +50,12 @@
       </a>
       <nav class="nav__menu" id="navMenu">
         <a href="#today">Hôm nay</a>
+        <a href="#companion">Đồng hành</a>
         <a href="#chat" class="nav__ask" data-open-chat>💬 Hỏi đáp</a>
         <a href="#feasts">Lễ trọng</a>
         <a href="#saints">Các thánh</a>
         <a href="#vietnam">Giáo hội VN</a>
         <a href="#hours">Phụng vụ</a>
-        <a href="#rosary">Mân Côi</a>
         <a href="#locthanh">Lộc Thánh</a>
         <a href="#parishes">Giáo xứ</a>
         <a href="#news">Tin tức</a>
@@ -128,6 +131,26 @@
           <label for="datePick">Xem một ngày khác:</label>
           <input type="date" id="datePick" />
           <button class="btn btn--outline btn--small" id="btnToday">Về hôm nay</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ĐỒNG HÀNH MỖI NGÀY ===== -->
+    <section class="section section--companion" id="companion">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">MỖI NGÀY MỘT BƯỚC</p>
+          <h2>Đồng hành mỗi ngày</h2>
+        </header>
+        <div class="tools reveal">
+          <button class="tool" data-tool="examen" style="--tc:#6b3fa0"><span class="tool__ic">🕊️</span><b>Xét mình xưng tội</b><small>Câu hỏi theo 10 điều răn, chia theo lứa tuổi</small><em class="tool__badge" hidden></em></button>
+          <button class="tool" data-tool="mercy" style="--tc:#b3261e"><span class="tool__ic">❤️</span><b>Chuỗi Lòng Chúa Thương Xót</b><small>Lần hạt từng bước, có giọng đọc</small><em class="tool__badge" hidden></em></button>
+          <button class="tool" data-tool="stations" style="--tc:#7a1a12"><span class="tool__ic">✝️</span><b>Đàng Thánh Giá</b><small>14 chặng với suy niệm ngắn</small><em class="tool__badge" hidden></em></button>
+          <button class="tool" data-tool="journey" style="--tc:#a4502a"><span class="tool__ic">🔥</span><b>Hành trình 40 ngày</b><small>Mỗi ngày một việc nhỏ, giữ chuỗi ngày</small><em class="tool__badge" hidden></em></button>
+          <button class="tool" data-tool="intentions" style="--tc:#2f6f8f"><span class="tool__ic">📓</span><b>Sổ ý nguyện</b><small>Ghi ý cầu nguyện, đánh dấu ơn nhận lời</small><em class="tool__badge" hidden></em></button>
+          <button class="tool" data-tool="patron" style="--tc:#b08d57"><span class="tool__ic">😇</span><b>Tên thánh của tôi</b><small>Tra thánh quan thầy, nhắc lễ bổn mạng</small><em class="tool__badge" hidden></em></button>
+          <button class="tool" data-tool="remind" style="--tc:#1f3a8a"><span class="tool__ic">🔔</span><b>Nhắc giờ kinh</b><small>Truyền Tin, 3 giờ chiều, lễ buộc vào lịch</small><em class="tool__badge" hidden></em></button>
+          <a class="tool" href="#wordToday" style="--tc:#2e7d4f"><span class="tool__ic">📖</span><b>Lời Chúa hôm nay</b><small>Các bài đọc, nghe và tạo ảnh chia sẻ</small></a>
         </div>
       </div>
     </section>
@@ -275,14 +298,19 @@
     <section class="section" id="prayers">
       <div class="container">
         <header class="section__head reveal">
-          <p class="eyebrow">KINH NGUYỆN</p>
+          <p class="eyebrow">KINH NGUYỆN · LẦN CHUỖI MÂN CÔI</p>
           <h2>Kinh căn bản</h2>
         </header>
         <div class="tabs reveal" role="tablist">
+          <button class="tab" data-tab="p4" role="tab">Dấu Thánh Giá</button>
+          <button class="tab" data-tab="p5" role="tab">Kinh Tin Kính</button>
           <button class="tab active" data-tab="p1" role="tab">Kinh Lạy Cha</button>
           <button class="tab" data-tab="p2" role="tab">Kinh Kính Mừng</button>
           <button class="tab" data-tab="p3" role="tab">Kinh Sáng Danh</button>
-          <button class="tab" data-tab="p4" role="tab">Dấu Thánh Giá</button>
+          <button class="tab" data-tab="p6" role="tab">Lạy Chúa Giêsu</button>
+          <button class="tab" data-tab="p7" role="tab">Kinh Lạy Nữ Vương</button>
+          <button class="tab tab--rosary" data-tab="p8" role="tab">📿 Các Mầu nhiệm</button>
+          <button class="tab tab--rosary" data-tab="p9" role="tab">📿 Cách lần chuỗi</button>
         </div>
         <div class="prayer-wrap reveal">
           <article class="prayer active" id="p1">
@@ -305,6 +333,37 @@
             <h3>Dấu Thánh Giá</h3>
             <p>Nhân danh Cha, và Con, và Thánh Thần. Amen.</p>
           </article>
+          <article class="prayer" id="p5">
+            <h3>Kinh Tin Kính</h3>
+            <p>Tôi tin kính Đức Chúa Trời là Cha phép tắc vô cùng dựng nên trời đất. Tôi tin kính Đức Chúa Giêsu Kitô là Con Một Đức Chúa Cha cùng là Chúa chúng tôi; bởi phép Đức Chúa Thánh Thần mà Người xuống thai, sinh bởi bà Maria đồng trinh; chịu nạn đời quan Phongxiô Philatô, chịu đóng đanh trên cây Thánh Giá, chết và táng xác; xuống ngục tổ tông, ngày thứ ba bởi trong kẻ chết mà sống lại; lên trời, ngự bên hữu Đức Chúa Cha phép tắc vô cùng; ngày sau bởi trời lại xuống phán xét kẻ sống và kẻ chết.
+              Tôi tin kính Đức Chúa Thánh Thần. Tôi tin có Hội Thánh hằng có ở khắp thế này, các Thánh thông công. Tôi tin phép tha tội. Tôi tin xác loài người ngày sau sống lại. Tôi tin hằng sống vậy. Amen.</p>
+          </article>
+          <article class="prayer" id="p6">
+            <h3>Lạy Chúa Giêsu <small class="prayer__sub">(Lời nguyện Fatima – đọc sau mỗi chục)</small></h3>
+            <p>Lạy Chúa Giêsu, xin tha tội cho chúng con. Xin cứu chúng con khỏi lửa hỏa ngục. Xin đem các linh hồn lên Thiên Đàng, nhất là những linh hồn cần đến lòng Chúa thương xót hơn. Amen.</p>
+          </article>
+          <article class="prayer" id="p7">
+            <h3>Kinh Lạy Nữ Vương <small class="prayer__sub">(đọc khi kết thúc chuỗi)</small></h3>
+            <p>Lạy Nữ Vương, Mẹ nhân lành, làm cho chúng con được sống, được vui, được cậy. Thân lạy Mẹ, chúng con là con cháu E-và ở chốn khách đầy, kêu đến cùng Bà; chúng con ở nơi khóc lóc than thở kêu khẩn Bà thương. Hỡi ôi! Bà là chủ bầu chúng con, xin ghé mắt thương xem chúng con. Đến sau khỏi đày, xin cho chúng con được thấy Đức Chúa Giêsu Con lòng Bà gồm phúc lạ. Ôi khoan thay! Nhân thay! Dịu thay! Thánh Maria trọn đời đồng trinh.
+              ℣. Lạy Đức Mẹ Chúa Trời, xin cầu cho chúng con. ℟. Đáng chịu lấy những sự Chúa Kitô đã hứa. Amen.</p>
+          </article>
+          <article class="prayer prayer--mys" id="p8">
+            <h3>Các Mầu nhiệm Mân Côi</h3>
+            <p class="prayer__sub" id="mysToday"></p>
+            <div class="mys-grid" id="mysGrid"></div>
+          </article>
+          <article class="prayer prayer--how" id="p9">
+            <h3>Cách lần chuỗi Mân Côi</h3>
+            <ol class="how-list">
+              <li><b>Mở đầu:</b> cầm Thánh Giá, làm <b>Dấu Thánh Giá</b> và đọc <b>Kinh Tin Kính</b>.</li>
+              <li>Hạt lớn đầu tiên: <b>1 Kinh Lạy Cha</b>.</li>
+              <li>Ba hạt nhỏ: <b>3 Kinh Kính Mừng</b> (xin ơn Tin, Cậy, Mến), rồi <b>1 Kinh Sáng Danh</b>.</li>
+              <li><b>Mỗi chục:</b> nêu mầu nhiệm (ví dụ “Thứ nhất thì ngắm: Thiên Thần truyền tin cho Đức Bà chịu thai”), đọc <b>1 Kinh Lạy Cha</b>, <b>10 Kinh Kính Mừng</b>, <b>1 Kinh Sáng Danh</b> và lời nguyện <b>Lạy Chúa Giêsu</b>.</li>
+              <li>Lần đủ <b>5 chục</b> theo 5 mầu nhiệm của ngày (xem tab <i>Các Mầu nhiệm</i>).</li>
+              <li><b>Kết thúc:</b> đọc <b>Kinh Lạy Nữ Vương</b> và làm Dấu Thánh Giá.</li>
+            </ol>
+            <p class="prayer__sub">Mẹo: Không có tràng hạt thì có thể đếm bằng ngón tay. Một chuỗi năm chục mất khoảng 15–20 phút.</p>
+          </article>
           <button class="copy-btn" id="copyPrayer">Sao chép lời kinh</button>
         </div>
         <p class="footnote reveal">Bản văn kinh có thể khác đôi chút giữa các giáo phận; hãy đọc theo bản giáo xứ bạn đang dùng.</p>
@@ -325,39 +384,6 @@
           <button class="btn btn--outline" id="kpvGuide">Tìm hiểu cách đọc</button>
         </div>
         <p class="footnote">Bản văn các giờ kinh do Nhóm Phiên dịch Các Giờ Kinh Phụng vụ (kpv.vn) phát hành, hiển thị qua i-catholic.org.</p>
-      </div>
-    </section>
-
-    <!-- ===== MÂN CÔI ===== -->
-    <section class="section section--rosary" id="rosary">
-      <div class="container">
-        <header class="section__head reveal">
-          <p class="eyebrow">LẦN HẠT</p>
-          <h2>Chuỗi Mân Côi</h2>
-        </header>
-
-        <div class="rosary reveal">
-          <div class="rosary__left">
-            <p class="rosary__today">Hôm nay suy niệm</p>
-            <h3 id="mysTitle">Năm Sự Mừng</h3>
-            <div class="mys-tabs" id="mysTabs"></div>
-            <ol class="mysteries" id="mysList"></ol>
-          </div>
-
-          <div class="rosary__right">
-            <div class="counter">
-              <p class="counter__step" id="cStep">Mầu nhiệm thứ 1</p>
-              <p class="counter__mys" id="cMys"></p>
-              <div class="beads" id="beads"></div>
-              <p class="counter__count"><b id="cCount">0</b>/10 Kinh Kính Mừng</p>
-              <div class="counter__actions">
-                <button class="btn btn--gold" id="beadNext">Lần hạt <span class="btn__arrow">●</span></button>
-                <button class="btn btn--outline btn--small" id="beadReset">Bắt đầu lại</button>
-              </div>
-              <p class="counter__hint">Mẹo: bấm phím Space hoặc chạm vào chuỗi hạt để lần hạt.</p>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -484,13 +510,11 @@
     <div class="container">
       <p class="footer__motto">Hãy vui luôn, cầu nguyện không ngừng và tạ ơn trong mọi hoàn cảnh <small>(x. 1 Tx 5,16-18)</small></p>
       <nav class="footer__links">
-        <button data-page="about">Giới thiệu</button>
         <button data-page="privacy">Quyền riêng tư</button>
-        <a href="mailto:anhdung260405@gmail.com?subject=G%C3%B3p%20%C3%BD%20Catholic%20Hub">Góp ý · Báo lỗi</a>
+        <button type="button" data-feedback>Góp ý · Báo lỗi</button>
         <button id="installBtn" hidden>📲 Cài app lên máy</button>
       </nav>
-      <p>© <span id="year"></span> Catholic Hub · Thực hiện bởi Hoàng Anh Dũng</p>
-      <p class="footer__note">Nội dung mang tính tham khảo. Mọi trường hợp cụ thể xin hỏi ý kiến cha xứ.</p>
+      <p>© <span id="year"></span> Catholic Hub</p>
     </div>
   </footer>
 
@@ -553,5 +577,9 @@
   <script src="map-data.js"></script>
   <script src="script.js"></script>
   <script src="map.js"></script>
+  <script src="features-data.js"></script>
+  <script src="features.js"></script>
+  <script src="fx.js"></script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
