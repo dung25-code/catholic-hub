@@ -1372,3 +1372,5 @@ const nudge = $("chatNudge");
 function hideNudge(forever) { nudge.hidden = true; if (forever) try { sessionStorage.setItem("ch-nudge", "1"); } catch (e) {} }
 try { if (!sessionStorage.getItem("ch-nudge")) setTimeout(() => { if (chat.hidden && sheet.hidden) { nudge.hidden = false; setTimeout(() => hideNudge(), 12000); } }, 9000); } catch (e) {}
 nudge.addEventListener("click", (e) => { if (e.target.closest(".nudge__x")) hideNudge(true); else openChat(); });
+
+

@@ -982,3 +982,4 @@ img, svg, video, iframe { max-width: 100%; }
 .msg__cats, .msg__qs { flex: 1 1 100%; width: 100%; }
 .msg__qs { max-width: 100%; }
 @media (max-width: 380px) { .msg__cats b { font-size: .8rem; } .msg__cats span { font-size: 1.15rem; } }
+
