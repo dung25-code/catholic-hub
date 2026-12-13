@@ -47,7 +47,7 @@
       </a>
       <nav class="nav__menu" id="navMenu">
         <a href="#today">Hôm nay</a>
-        <a href="#ask" class="nav__ask">💬 Hỏi đáp</a>
+        <a href="#chat" class="nav__ask" data-open-chat>💬 Hỏi đáp</a>
         <a href="#feasts">Lễ trọng</a>
         <a href="#saints">Các thánh</a>
         <a href="#vietnam">Giáo hội VN</a>
@@ -82,7 +82,7 @@
         <div class="hero__actions">
           <a href="#today" class="btn btn--gold btn--lg">Bắt đầu hôm nay <span class="btn__arrow">→</span></a>
           <a href="#locthanh" class="btn btn--glass btn--lg">Bốc Lộc Thánh <span class="btn__arrow">✦</span></a>
-          <a href="#ask" class="btn btn--glass btn--lg btn--ask">Hỏi đáp đức tin <span class="btn__arrow">💬</span></a>
+          <a href="#chat" class="btn btn--glass btn--lg btn--ask" data-open-chat>Hỏi đáp đức tin <span class="btn__arrow">💬</span></a>
         </div>
       </div>
       <a href="#today" class="hero__scroll" aria-label="Cuộn xuống"><span></span></a>
@@ -133,32 +133,6 @@
     </section>
 
     <!-- ===== LỄ TRỌNG ===== -->
-    <!-- ===== HỎI ĐÁP ĐỨC TIN ===== -->
-    <section class="section section--ask" id="ask">
-      <div class="ask__glow" aria-hidden="true"></div>
-      <div class="container">
-        <header class="section__head reveal">
-          <p class="eyebrow eyebrow--light">TRỢ LÝ ĐỨC TIN · TRẢ LỜI NGAY</p>
-          <h2>Bạn đang thắc mắc điều gì?</h2>
-        </header>
-        <div class="ask__box reveal">
-          <form class="ask__form" id="askForm" role="search" autocomplete="off">
-            <span class="ask__icon" aria-hidden="true">✝</span>
-            <input id="askInput" type="text" maxlength="300" placeholder="Ví dụ: Xưng tội thế nào cho đúng?" aria-label="Nhập câu hỏi về đức tin Công giáo" />
-            <button type="submit" class="btn btn--gold">Hỏi ngay <span class="btn__arrow">✨</span></button>
-            <div class="ask__sug" id="askSug" hidden></div>
-          </form>
-          <div class="ask__meta">
-            <span><b id="askCount">95</b> câu hỏi</span><span><b id="askCatCount">10</b> chủ đề</span><span><b>24/7</b> miễn phí</span>
-          </div>
-          <div class="ask__hot"><small>Nhiều người hỏi:</small><div id="askHot" aria-live="polite"></div></div>
-        </div>
-        <div class="ask__cats reveal" id="askCats"></div>
-        <div class="ask__list reveal" id="askList"></div>
-        <p class="ask__note">Thông tin mang tính tham khảo, dựa trên Giáo lý Hội Thánh Công giáo và Bộ Giáo luật. Trường hợp cụ thể, xin hỏi cha xứ.</p>
-      </div>
-    </section>
-
     <section class="section section--alt" id="feasts">
       <div class="container">
         <header class="section__head reveal">
