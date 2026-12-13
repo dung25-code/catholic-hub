@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catholic Hub | Lịch phụng vụ · Kinh nguyện · Mân Côi · Giáo xứ</title>
+  <meta name="description" content="Lịch phụng vụ hôm nay, kinh nguyện, Mân Côi, hạnh các thánh, 117 Thánh Tử đạo Việt Nam, 27 giáo phận và trợ lý hỏi đáp đức tin." />
+  <!-- Đổi SITE_URL nếu địa chỉ web của bạn khác (xem DEPLOY.md) -->
+  <meta name="theme-color" content="#2b2418" />
+  <meta name="author" content="Hoàng Anh Dũng" />
+  <meta name="keywords" content="Công giáo, lịch phụng vụ, kinh nguyện, Mân Côi, hạnh các thánh, Thánh Tử đạo Việt Nam, giáo phận, Lộc Thánh, hôn nhân Công giáo" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:site_name" content="Catholic Hub" />
+  <meta property="og:title" content="Catholic Hub – Mỗi ngày một bước gần Chúa hơn" />
+  <meta property="og:description" content="Lịch phụng vụ hôm nay, kinh nguyện, chuỗi Mân Côi, 117 Thánh Tử đạo Việt Nam, 27 giáo phận, Lộc Thánh, bản đồ giáo xứ và trợ lý hỏi đáp đức tin." />
+  <meta property="og:url" content="https://catholic-hub.vercel.app/" />
+  <meta property="og:image" content="https://catholic-hub.vercel.app/icons/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Catholic Hub" /><rect x='16' y='0' width='8' height='60' rx='2' fill='%23b08d57'/><rect x='2' y='14' width='36' height='8' rx='2' fill='%23b08d57'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cinzel:wght@500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <svg viewBox="0 0 40 60"><path d="M20 2 V58 M4 18 H36" /></svg>
+    <p>CATHOLIC HUB</p>
+  </div>
+  <div class="progress" id="progress"></div>
+
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="#home" class="logo">
+        <svg class="logo__cross" viewBox="0 0 40 60" aria-hidden="true"><rect x="16" y="0" width="8" height="60" rx="2"/><rect x="2" y="14" width="36" height="8" rx="2"/></svg>
+        <span>Catholic <i>Hub</i></span>
+      </a>
+      <nav class="nav__menu" id="navMenu">
+        <a href="#today">Hôm nay</a>
+        <a href="#feasts">Lễ trọng</a>
+        <a href="#saints">Các thánh</a>
+        <a href="#vietnam">Giáo hội VN</a>
+        <a href="#hours">Phụng vụ</a>
+        <a href="#rosary">Mân Côi</a>
+        <a href="#locthanh">Lộc Thánh</a>
+        <a href="#parishes">Giáo xứ</a>
+        <a href="#news">Tin tức</a>
+      </nav>
+      <button class="nav__toggle" id="navToggle" aria-label="Mở menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== TRANG CHỦ ===== -->
+    <section class="hero" id="home">
+      <div class="hero__sky" aria-hidden="true"></div>
+      <div class="hero__beams" aria-hidden="true"></div>
+      <div class="hero__rose" id="heroRose" aria-hidden="true"><svg id="rose" viewBox="-210 -210 420 420"></svg></div>
+      <canvas class="hero__dust" id="heroDust" aria-hidden="true"></canvas>
+      <div class="container hero__inner">
+        <p class="hero__eyebrow">ĐỨC TIN · CẦU NGUYỆN · CỘNG ĐOÀN</p>
+        <h1 class="hero__title"><span>Catholic</span> <span class="hero__hub">Hub</span></h1>
+        <p class="hero__lead">Lịch phụng vụ, kinh nguyện, chuỗi Mân Côi, Lộc Thánh và bản đồ giáo xứ – mỗi ngày một bước gần Chúa hơn.</p>
+
+        <a href="#today" class="hero__today" id="heroToday">
+          <i class="hero__dot"></i>
+          <span class="hero__today-text"><small id="hSeason">Mùa Vọng</small><b id="hTitle">Chúa Nhật thứ Ba Mùa Vọng</b></span>
+          <span class="hero__today-cd"><b id="hDays">12</b><small>ngày đến<br /><span id="hFeast">Giáng Sinh</span></small></span>
+        </a>
+
+        <div class="hero__actions">
+          <a href="#today" class="btn btn--gold btn--lg">Bắt đầu hôm nay <span class="btn__arrow">→</span></a>
+          <a href="#locthanh" class="btn btn--glass btn--lg">Bốc Lộc Thánh <span class="btn__arrow">✦</span></a>
+        </div>
+      </div>
+      <a href="#today" class="hero__scroll" aria-label="Cuộn xuống"><span></span></a>
+    </section>
+
+    <!-- ===== HÔM NAY ===== -->
+    <section class="section" id="today">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">LỊCH PHỤNG VỤ</p>
+          <h2>Hôm nay</h2>
+        </header>
+
+        <div class="today reveal">
+          <div class="today__card" id="todayCard">
+            <div class="today__date">
+              <span id="tWeekday">Chúa Nhật</span>
+              <b id="tDay">13</b>
+              <span id="tMonth">Tháng 12, 2026</span>
+            </div>
+            <div class="today__info">
+              <p class="today__season" id="tSeason">Mùa Vọng</p>
+              <h3 id="tTitle">Chúa Nhật thứ Ba Mùa Vọng</h3>
+              <p class="today__color"><i id="tColorDot"></i>Màu phẩm phục: <b id="tColor">Tím</b></p>
+              <p class="today__note" id="tNote"></p>
+              <button class="today__saint" id="tSaint" hidden></button>
+              <div class="today__links">
+                <button class="learn-btn" id="tLearn">Tìm hiểu về ngày này <span>→</span></button>
+                <button class="today__link" id="tWord">Cách đọc Lời Chúa hôm nay →</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="countdown" id="countdown">
+            <p class="countdown__label">Còn</p>
+            <p class="countdown__days"><b id="cdDays">12</b> ngày</p>
+            <p class="countdown__to">đến <span id="cdName">Lễ Giáng Sinh</span></p>
+            <p class="countdown__date" id="cdDate">25/12/2026</p>
+          </div>
+        </div>
+
+        <div class="picker reveal">
+          <label for="datePick">Xem một ngày khác:</label>
+          <input type="date" id="datePick" />
+          <button class="btn btn--outline btn--small" id="btnToday">Về hôm nay</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== LỄ TRỌNG ===== -->
+    <section class="section section--alt" id="feasts">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">TRONG NĂM</p>
+          <h2>Các lễ trọng <span id="feastYearLabel">2026</span></h2>
+        </header>
+        <div class="year-switch reveal">
+          <button class="icon-btn" id="yearPrev" aria-label="Năm trước">‹</button>
+          <b id="yearShow">2026</b>
+          <button class="icon-btn" id="yearNext" aria-label="Năm sau">›</button>
+        </div>
+        <div class="ranks reveal" id="rankLegend">
+          <span class="ranks__label">Bậc lễ là gì?</span>
+          <button data-rank="Lễ trọng"><i style="--rc:#b08d57"></i>Lễ trọng</button>
+          <button data-rank="Lễ kính"><i style="--rc:#b3261e"></i>Lễ kính</button>
+          <button data-rank="Lễ nhớ"><i style="--rc:#2e7d4f"></i>Lễ nhớ</button>
+          <button data-rank="Chúa Nhật"><i style="--rc:#6b3fa0"></i>Chúa Nhật</button>
+        </div>
+        <p class="tap-hint reveal">👆 Bấm vào mỗi ngày lễ để đọc ý nghĩa, nguồn gốc và cách sống ngày lễ</p>
+        <div class="feasts" id="feastList"></div>
+        <p class="footnote reveal">Ngày tính theo lịch phụng vụ chung tại Việt Nam. Một số giáo phận có thể dời lễ sang Chúa Nhật; hãy theo thông báo của giáo xứ.</p>
+      </div>
+    </section>
+
+    <!-- ===== HẠNH CÁC THÁNH ===== -->
+    <section class="section section--saints" id="saints">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">ĐÁM MÂY NHÂN CHỨNG</p>
+          <h2>Hạnh các thánh</h2>
+        </header>
+
+        <div class="saint-today reveal" id="saintToday"></div>
+
+        <div class="seg reveal" id="saintTabs" role="tablist">
+          <button class="active" data-tab="vn" role="tab">🇻🇳 Thánh Việt Nam</button>
+          <button data-tab="world" role="tab">🌍 Thánh thế giới</button>
+          <span class="seg__glider"></span>
+        </div>
+
+        <div class="tabpanel" id="panel-vn">
+          <div class="vn-hero">
+            <div class="vn-hero__text">
+              <p class="eyebrow">ANRÊ DŨNG LẠC VÀ CÁC BẠN TỬ ĐẠO</p>
+              <h3>117 Thánh Tử đạo Việt Nam</h3>
+              <p>Đại diện cho khoảng 130.000 tín hữu đã đổ máu đào làm chứng cho Chúa từ năm 1745 đến 1862. Thánh Giáo hoàng Gioan Phaolô II tôn phong hiển thánh ngày 19/6/1988.</p>
+            </div>
+            <div class="vn-stats" id="vnStats"></div>
+          </div>
+          <button class="saint-feature" id="anrePhuYen">
+            <span class="medal">A</span>
+            <span><span class="saint-today__tag">CHÂN PHƯỚC · TỬ ĐẠO TIÊN KHỞI</span><b>Anrê Phú Yên</b><small>Thầy giảng khoảng 19 tuổi, tử đạo năm 1644 tại Quảng Nam · Bấm để đọc</small></span>
+          </button>
+          <div class="saint-tools">
+            <input type="search" id="vnSearch" placeholder="Tìm thánh… (vd. Dũng Lạc, Anê Thành, Nam Định)" />
+            <div class="saint-months" id="vnFilters"></div>
+          </div>
+          <div class="saints" id="vnGrid"></div>
+          <p class="footnote">Dữ liệu đối chiếu theo danh sách 117 vị của Tòa Thánh và các giáo phận Việt Nam. Năm sinh, quê quán của một số vị có thể khác nhau giữa các tài liệu.</p>
+        </div>
+
+        <div class="tabpanel" id="panel-world" hidden>
+        <div class="saint-tools">
+          <input type="search" id="saintSearch" placeholder="Tìm thánh… (vd. Têrêsa, Phanxicô)" />
+          <div class="saint-months" id="saintMonths"></div>
+        </div>
+        <div class="saints" id="saintGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== GIÁO HỘI VIỆT NAM ===== -->
+    <section class="section section--vn" id="vietnam">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">TỪ 1533 ĐẾN HÔM NAY</p>
+          <h2>Giáo hội Công giáo Việt Nam</h2>
+        </header>
+        <div class="vn-numbers reveal">
+          <div><b data-count="3">3</b><span>Giáo tỉnh</span></div>
+          <div><b data-count="27">27</b><span>Giáo phận</span></div>
+          <div><b data-count="117">117</b><span>Thánh Tử đạo</span></div>
+          <div><b>1659</b><span>Hai giáo phận đầu tiên</span></div>
+        </div>
+
+        <h3 class="sub-title reveal">Các giai đoạn hình thành</h3>
+        <div class="eras reveal" id="eraTabs"></div>
+        <div class="era-panel" id="eraPanel"></div>
+
+        <h3 class="sub-title reveal">27 giáo phận</h3>
+        <div class="dio-tools reveal">
+          <div class="seg seg--small" id="provTabs">
+            <button class="active" data-prov="all">Tất cả</button>
+            <button data-prov="Hà Nội">Giáo tỉnh Hà Nội</button>
+            <button data-prov="Huế">Giáo tỉnh Huế</button>
+            <button data-prov="TP. Hồ Chí Minh">Giáo tỉnh TP.HCM</button>
+          </div>
+          <div class="seg seg--small" id="dioView">
+            <button class="active" data-view="grid">▦ Danh sách</button>
+            <button data-view="tree">🌳 Cây phả hệ</button>
+          </div>
+        </div>
+        <div class="dioceses" id="dioGrid"></div>
+        <div class="dio-tree" id="dioTree" hidden></div>
+        <p class="tap-hint">👆 Bấm vào mỗi giáo phận để xem lịch sử hình thành, giáo phận mẹ và các giáo phận con</p>
+      </div>
+    </section>
+
+    <!-- ===== KINH NGUYỆN ===== -->
+    <section class="section" id="prayers">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">KINH NGUYỆN</p>
+          <h2>Kinh căn bản</h2>
+        </header>
+        <div class="tabs reveal" role="tablist">
+          <button class="tab active" data-tab="p1" role="tab">Kinh Lạy Cha</button>
+          <button class="tab" data-tab="p2" role="tab">Kinh Kính Mừng</button>
+          <button class="tab" data-tab="p3" role="tab">Kinh Sáng Danh</button>
+          <button class="tab" data-tab="p4" role="tab">Dấu Thánh Giá</button>
+        </div>
+        <div class="prayer-wrap reveal">
+          <article class="prayer active" id="p1">
+            <h3>Kinh Lạy Cha</h3>
+            <p>Lạy Cha chúng con ở trên trời, chúng con nguyện danh Cha cả sáng, nước Cha trị đến, ý Cha thể hiện dưới đất cũng như trên trời.
+              Xin Cha cho chúng con hôm nay lương thực hằng ngày, và tha nợ chúng con, như chúng con cũng tha kẻ có nợ chúng con.
+              Xin chớ để chúng con sa chước cám dỗ, nhưng cứu chúng con cho khỏi sự dữ. Amen.</p>
+          </article>
+          <article class="prayer" id="p2">
+            <h3>Kinh Kính Mừng</h3>
+            <p>Kính mừng Maria đầy ơn phúc, Đức Chúa Trời ở cùng Bà, Bà có phúc lạ hơn mọi người nữ, và Giêsu con lòng Bà gồm phúc lạ.
+              Thánh Maria Đức Mẹ Chúa Trời, cầu cho chúng con là kẻ có tội, khi nay và trong giờ lâm tử. Amen.</p>
+          </article>
+          <article class="prayer" id="p3">
+            <h3>Kinh Sáng Danh</h3>
+            <p>Sáng danh Đức Chúa Cha, và Đức Chúa Con, và Đức Chúa Thánh Thần.
+              Như đã có trước vô cùng, và bây giờ, và hằng có, và đời đời chẳng cùng. Amen.</p>
+          </article>
+          <article class="prayer" id="p4">
+            <h3>Dấu Thánh Giá</h3>
+            <p>Nhân danh Cha, và Con, và Thánh Thần. Amen.</p>
+          </article>
+          <button class="copy-btn" id="copyPrayer">Sao chép lời kinh</button>
+        </div>
+        <p class="footnote reveal">Bản văn kinh có thể khác đôi chút giữa các giáo phận; hãy đọc theo bản giáo xứ bạn đang dùng.</p>
+      </div>
+    </section>
+
+    <!-- ===== KINH PHỤNG VỤ ===== -->
+    <section class="section section--hours" id="hours">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">LỜI CẦU NGUYỆN CHUNG CỦA HỘI THÁNH</p>
+          <h2>Kinh Phụng Vụ</h2>
+        </header>
+        <div class="hours-now reveal" id="hoursNow"></div>
+        <div class="hours" id="hoursGrid"></div>
+        <div class="hours-actions reveal">
+          <button class="btn btn--gold btn--lg" id="openKpv">Đọc Kinh Phụng Vụ hôm nay <span class="btn__arrow">→</span></button>
+          <button class="btn btn--outline" id="kpvGuide">Tìm hiểu cách đọc</button>
+        </div>
+        <p class="footnote">Bản văn các giờ kinh do Nhóm Phiên dịch Các Giờ Kinh Phụng vụ (kpv.vn) phát hành, hiển thị qua i-catholic.org.</p>
+      </div>
+    </section>
+
+    <!-- ===== MÂN CÔI ===== -->
+    <section class="section section--rosary" id="rosary">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">LẦN HẠT</p>
+          <h2>Chuỗi Mân Côi</h2>
+        </header>
+
+        <div class="rosary reveal">
+          <div class="rosary__left">
+            <p class="rosary__today">Hôm nay suy niệm</p>
+            <h3 id="mysTitle">Năm Sự Mừng</h3>
+            <div class="mys-tabs" id="mysTabs"></div>
+            <ol class="mysteries" id="mysList"></ol>
+          </div>
+
+          <div class="rosary__right">
+            <div class="counter">
+              <p class="counter__step" id="cStep">Mầu nhiệm thứ 1</p>
+              <p class="counter__mys" id="cMys"></p>
+              <div class="beads" id="beads"></div>
+              <p class="counter__count"><b id="cCount">0</b>/10 Kinh Kính Mừng</p>
+              <div class="counter__actions">
+                <button class="btn btn--gold" id="beadNext">Lần hạt <span class="btn__arrow">●</span></button>
+                <button class="btn btn--outline btn--small" id="beadReset">Bắt đầu lại</button>
+              </div>
+              <p class="counter__hint">Mẹo: bấm phím Space hoặc chạm vào chuỗi hạt để lần hạt.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== LỘC THÁNH ===== -->
+    <section class="section section--loc" id="locthanh">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">ĐẦU NĂM · MỌI NGÀY</p>
+          <h2>Bốc Lộc Thánh</h2>
+        </header>
+        <p class="section__intro reveal">Hãy lặng lẽ cầu nguyện một chút, rồi chọn một bao lì xì. Lộc Thánh gồm một câu Lời Chúa và một việc làm nhỏ để bạn sống trong những ngày tới.</p>
+
+        <div class="envelopes reveal" id="envelopes"></div>
+
+        <div class="loc-card" id="locCard" aria-live="polite" hidden>
+          <div class="loc-card__inner">
+            <svg class="loc-card__cross" viewBox="0 0 40 60" aria-hidden="true"><rect x="16" y="0" width="8" height="60" rx="2"/><rect x="2" y="14" width="36" height="8" rx="2"/></svg>
+            <p class="loc-card__label">LỜI CHÚA</p>
+            <p class="loc-card__verse" id="locVerse"></p>
+            <p class="loc-card__ref" id="locRef"></p>
+            <div class="loc-card__divider"></div>
+            <p class="loc-card__label">NHÂN ĐỨC</p>
+            <p class="loc-card__virtue" id="locVirtue"></p>
+            <p class="loc-card__label">VIỆC LÀM</p>
+            <p class="loc-card__act" id="locAct"></p>
+          </div>
+          <div class="loc-card__actions">
+            <button class="btn btn--gold btn--small" id="locAgain">Bốc lại <span class="btn__arrow">↻</span></button>
+            <button class="btn btn--outline btn--small" id="locCopy">Sao chép</button>
+          </div>
+        </div>
+        <p class="footnote reveal">“x.” nghĩa là “xem”: câu Lời Chúa được trích ý ngắn gọn; hãy mở Kinh Thánh theo số chương, câu để đọc trọn văn mạch.</p>
+      </div>
+    </section>
+
+    <!-- ===== BẢN ĐỒ GIÁO XỨ ===== -->
+    <section class="section" id="parishes">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">GIÁO PHẬN ĐÀ NẴNG</p>
+          <h2>Bản đồ các giáo xứ</h2>
+        </header>
+        <div class="parish reveal">
+          <aside class="parish__side">
+            <input type="search" id="parishSearch" class="parish__search" placeholder="Tìm giáo xứ… (vd. Hòa Khánh)" />
+            <button class="btn btn--outline btn--small parish__near" id="nearMe">📍 Nhà thờ gần tôi</button>
+            <ul class="parish__list" id="parishList"></ul>
+            <p class="parish__count" id="parishCount"></p>
+          </aside>
+          <div class="parish__map">
+            <iframe id="parishMap" title="Bản đồ giáo xứ" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+              src="https://maps.google.com/maps?q=nh%C3%A0%20th%E1%BB%9D%20gi%C3%A1o%20x%E1%BB%A9%20%C4%90%C3%A0%20N%E1%BA%B5ng&z=12&output=embed"></iframe>
+            <div class="parish__bar">
+              <span id="parishNow">Đang xem: các nhà thờ tại Đà Nẵng</span>
+              <a id="parishDir" class="btn btn--gold btn--small" href="https://www.google.com/maps/search/?api=1&query=nh%C3%A0%20th%E1%BB%9D%20gi%C3%A1o%20x%E1%BB%A9%20%C4%90%C3%A0%20N%E1%BA%B5ng" target="_blank" rel="noopener">Mở Google Maps <span class="btn__arrow">↗</span></a>
+            </div>
+          </div>
+        </div>
+        <p class="footnote reveal">Vị trí lấy trực tiếp từ Google Maps theo tên giáo xứ. Giờ lễ có thể thay đổi – hãy xem thông báo của giáo xứ.</p>
+      </div>
+    </section>
+
+    <!-- ===== MÙA PHỤNG VỤ ===== -->
+    <section class="section section--alt" id="seasons">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">NĂM PHỤNG VỤ</p>
+          <h2>Các mùa phụng vụ</h2>
+        </header>
+        <div class="seasons">
+          <div class="season reveal" tabindex="0" role="button" style="--c:#6b3fa0"><i></i><h3>Mùa Vọng</h3><p>Bốn tuần chuẩn bị tâm hồn đón mừng Chúa Giáng Sinh, trong tâm tình chờ đợi và hy vọng.</p><span>Màu tím</span><b class="season__more">Tìm hiểu →</b></div>
+          <div class="season reveal" tabindex="0" role="button" style="--c:#d8c08a"><i></i><h3>Mùa Giáng Sinh</h3><p>Mừng Con Thiên Chúa làm người, từ lễ Giáng Sinh đến lễ Chúa Giêsu chịu Phép Rửa.</p><span>Màu trắng</span><b class="season__more">Tìm hiểu →</b></div>
+          <div class="season reveal" tabindex="0" role="button" style="--c:#6b3fa0"><i></i><h3>Mùa Chay</h3><p>Bốn mươi ngày sám hối, cầu nguyện, ăn chay và làm việc bác ái, bắt đầu từ Thứ Tư Lễ Tro.</p><span>Màu tím</span><b class="season__more">Tìm hiểu →</b></div>
+          <div class="season reveal" tabindex="0" role="button" style="--c:#b3261e"><i></i><h3>Tam Nhật Vượt Qua</h3><p>Từ chiều Thứ Năm Tuần Thánh đến Chúa Nhật Phục Sinh – trung tâm của năm phụng vụ.</p><span>Trắng · Đỏ</span><b class="season__more">Tìm hiểu →</b></div>
+          <div class="season reveal" tabindex="0" role="button" style="--c:#d8c08a"><i></i><h3>Mùa Phục Sinh</h3><p>Năm mươi ngày vui mừng vì Chúa sống lại, kết thúc bằng lễ Chúa Thánh Thần Hiện Xuống.</p><span>Màu trắng</span><b class="season__more">Tìm hiểu →</b></div>
+          <div class="season reveal" tabindex="0" role="button" style="--c:#2e7d4f"><i></i><h3>Mùa Thường Niên</h3><p>Thời gian sống Tin Mừng trong đời thường, đồng hành cùng Chúa qua từng ngày.</p><span>Màu xanh lá</span><b class="season__more">Tìm hiểu →</b></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TIN TỨC CÔNG GIÁO ===== -->
+    <section class="section section--news" id="news">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">CẬP NHẬT MỖI NGÀY</p>
+          <h2>Tin tức Công giáo</h2>
+        </header>
+        <div class="news-sources">
+          <article class="news-card news-card--vatican reveal">
+            <div class="news-card__head"><span class="news-card__logo">🕊</span><div><b>Vatican News</b><small>Tiếng Việt · Tin Tòa Thánh & Giáo hội hoàn vũ</small></div></div>
+            <div class="news-card__links">
+              <button data-read="https://www.vaticannews.va/vi/loi-chua-hang-ngay.html" data-title="Lời Chúa hằng ngày">📖 Lời Chúa hằng ngày</button>
+              <button data-read="https://www.vaticannews.va/vi/pope.html" data-title="Đức Giáo Hoàng">⛪ Đức Giáo Hoàng</button>
+              <button data-read="https://www.vaticannews.va/vi/church.html" data-title="Giáo hội">🌍 Giáo hội hoàn vũ</button>
+              <button data-read="https://www.vaticannews.va/vi/world.html" data-title="Thế giới">🗞 Thế giới</button>
+            </div>
+            <div class="feed" id="vaticanFeed"><p class="feed__status" id="feedStatus">⏳ Đang tải tin mới…</p></div>
+          </article>
+          <article class="news-card news-card--hdgm reveal">
+            <div class="news-card__head"><span class="news-card__logo">🇻🇳</span><div><b>Hội Đồng Giám Mục Việt Nam</b><small>hdgmvietnam.com · Tin Giáo hội Việt Nam</small></div></div>
+            <p class="news-card__desc">Tin tức các giáo phận, văn kiện Hội Đồng Giám Mục, suy niệm Lời Chúa, hạnh các thánh và phụng vụ dành cho người Công giáo Việt Nam.</p>
+            <div class="news-card__links">
+              <button data-read="https://hdgmvietnam.com/" data-title="Hội Đồng Giám Mục Việt Nam">📰 Đọc tin Giáo hội Việt Nam</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ĐỜI SỐNG ĐỨC TIN ===== -->
+    <section class="section" id="links">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">HỌC HỎI · THỰC HÀNH</p>
+          <h2>Đời sống đức tin</h2>
+        </header>
+        <div class="guides" id="guideGrid"></div>
+        <p class="sources">Nguồn tham khảo chính thức: Hội Đồng Giám Mục Việt Nam · Vatican News tiếng Việt · Nhóm Phiên dịch Các Giờ Kinh Phụng vụ · GCatholic</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p class="footer__motto">Hãy vui luôn, cầu nguyện không ngừng và tạ ơn trong mọi hoàn cảnh <small>(x. 1 Tx 5,16-18)</small></p>
+      <nav class="footer__links">
+        <button data-page="about">Giới thiệu</button>
+        <button data-page="privacy">Quyền riêng tư</button>
+        <a href="mailto:anhdung260405@gmail.com?subject=G%C3%B3p%20%C3%BD%20Catholic%20Hub">Góp ý · Báo lỗi</a>
+        <button id="installBtn" hidden>📲 Cài app lên máy</button>
+      </nav>
+      <p>© <span id="year"></span> Catholic Hub · Thực hiện bởi Hoàng Anh Dũng</p>
+      <p class="footer__note">Nội dung mang tính tham khảo. Mọi trường hợp cụ thể xin hỏi ý kiến cha xứ.</p>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="Lên đầu trang">↑</button>
+  <div class="toast" id="toast"></div>
+  <div class="sheet" id="sheet" hidden>
+    <div class="sheet__backdrop" data-close></div>
+    <article class="sheet__panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <button class="sheet__close" data-close aria-label="Đóng">×</button>
+      <header class="sheet__head" id="sheetHead">
+        <div class="sheet__icon" id="sheetIcon">✝</div>
+        <p class="sheet__eyebrow" id="sheetEyebrow"></p>
+        <h3 class="sheet__title" id="sheetTitle"></h3>
+        <div class="sheet__chips" id="sheetChips"></div>
+      </header>
+      <div class="sheet__body" id="sheetBody"></div>
+      <footer class="sheet__foot">
+        <button class="icon-btn" id="sheetPrev" aria-label="Mục trước">‹</button>
+        <button class="btn btn--outline btn--small" id="sheetShare">Sao chép để chia sẻ</button>
+        <button class="icon-btn" id="sheetNext" aria-label="Mục sau">›</button>
+      </footer>
+    </article>
+  </div>
+  <div class="reader" id="reader" hidden>
+    <div class="reader__bar">
+      <button class="icon-btn reader__close" id="readerClose" aria-label="Đóng">←</button>
+      <div class="reader__title"><b id="readerTitle">Đang tải…</b><small id="readerHost"></small></div>
+      <a class="btn btn--gold btn--small" id="readerExt" target="_blank" rel="noopener">Mở tab mới ↗</a>
+    </div>
+    <div class="reader__body">
+      <div class="reader__fallback">
+        <p>⏳ Đang tải trang…</p>
+        <p>Nếu trang không hiện ra (một số trang không cho phép hiển thị bên trong ứng dụng khác), hãy bấm <b>“Mở tab mới”</b>.</p>
+      </div>
+      <iframe id="readerFrame" title="Trang đọc" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+  <!-- Trợ lý hỏi đáp -->
+  <button class="chat-fab" id="chatFab" aria-label="Mở trợ lý hỏi đáp"><span class="chat-fab__icon">💬</span><span class="chat-fab__label">Hỏi đáp đức tin</span></button>
+  <section class="chat" id="chat" hidden aria-label="Trợ lý hỏi đáp Công giáo">
+    <header class="chat__head">
+      <div class="chat__avatar">✝</div>
+      <div class="chat__who"><b>Trợ lý Catholic Hub</b><small id="chatMode">Hỏi đáp hôn nhân &amp; đời sống đức tin</small></div>
+      <button class="chat__btn" id="chatClear" title="Cuộc trò chuyện mới">↺</button>
+      <button class="chat__btn" id="chatClose" title="Đóng">×</button>
+    </header>
+    <div class="chat__body" id="chatBody"></div>
+    <div class="chat__chips" id="chatChips"></div>
+    <form class="chat__form" id="chatForm" autocomplete="off">
+      <textarea id="chatInput" rows="1" maxlength="1500" placeholder="Nhập câu hỏi của bạn…"></textarea>
+      <button class="chat__send" type="submit" aria-label="Gửi">➤</button>
+    </form>
+    <p class="chat__note">Thông tin tham khảo · Trường hợp cụ thể xin hỏi cha xứ</p>
+  </section>
+
+  <script src="data.js"></script>
+  <script src="chat-data.js"></script>
+  <script src="data-vn.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

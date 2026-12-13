@@ -1,0 +1,16 @@
+{
+  "name": "Catholic Hub – Lịch phụng vụ, Kinh nguyện, Các thánh",
+  "short_name": "Catholic Hub",
+  "description": "Lịch phụng vụ, kinh nguyện, chuỗi Mân Côi, hạnh các thánh, Giáo hội Việt Nam, Lộc Thánh, bản đồ giáo xứ và trợ lý hỏi đáp đức tin.",
+  "lang": "vi",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#07060d",
+  "theme_color": "#2b2418",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
