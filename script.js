@@ -1217,12 +1217,24 @@ function addMsg(role, text, extra = "") {
   chatBody.scrollTop = chatBody.scrollHeight;
   return el;
 }
-function setChips(list) {
-  $("chatChips").innerHTML = list.map((q) => `<button type="button">${esc2(q)}</button>`).join("");
+function setChips(list, topics = true) {
+  $("chatChips").innerHTML = (topics ? `<button type="button" class="chip--topics" data-topics="1">📚 Chủ đề</button>` : "") +
+    list.map((q) => `<button type="button">${esc2(q)}</button>`).join("");
+  $("chatChips").scrollLeft = 0;
+}
+function showTopics() {
+  $("chatChips").innerHTML = FAQ_CATS.map((c) => `<button type="button" class="chip--cat" data-cat="${esc2(c.cat)}" style="--cc:${c.c}">${c.icon} ${esc2(c.cat)} <small>${FAQ.filter((f) => f.cat === c.cat).length}</small></button>`).join("");
+  $("chatChips").scrollLeft = 0;
+}
+function showCat(cat) {
+  const c = FAQ_CATS.find((x) => x.cat === cat);
+  const list = FAQ.filter((f) => f.cat === cat);
+  addMsg("bot", `${c ? c.icon : "📚"} **${cat}** — chọn một câu hỏi bên dưới:`, `<div class="msg__qs">${list.map((f) => `<button type="button" data-q="${esc2(f.q)}">${esc2(f.q)}</button>`).join("")}</div>`);
+  setChips([]);
 }
 function welcome() {
   chatBody.innerHTML = ""; chatHistory = [];
-  addMsg("bot", "Xin chào! 🙏 Mình là **Trợ lý Catholic Hub**.\nBạn có thể hỏi mình về **hôn nhân Công giáo** (điều kiện, giấy tờ, lấy người khác đạo, ly dị…) và **đời sống đức tin** (lễ buộc, ăn chay, xưng tội, thờ cúng ông bà…).");
+  addMsg("bot", `Xin chào! 🙏 Mình là **Trợ lý Catholic Hub**.\nMình có sẵn **${FAQ.length} câu hỏi** về ${FAQ_CATS.length} chủ đề: hôn nhân, bí tích, Thánh lễ, giáo lý, Đức Mẹ, Kinh Thánh, luân lý, ma chay, ơn gọi, đời sống đạo…\nBạn cứ gõ câu hỏi, hoặc bấm **📚 Chủ đề** bên dưới.`);
   setChips(FAQ_SUGGEST);
 }
 // Tìm câu trả lời trong bộ hỏi đáp có sẵn
@@ -1232,7 +1244,7 @@ function faqSearch(q) {
   return FAQ.map((f) => {
     let score = 0;
     f.k.split(",").map((k) => k.trim()).forEach((k) => { if (k && text.includes(" " + k + " ")) score += k.split(" ").length * 2; });
-    const qw = strip(f.q).split(/\s+/);
+    const qw = strip(f.q).replace(/[^a-z0-9\s]/g, " ").split(/\s+/);
     words.forEach((w) => { if (w.length > 2 && qw.includes(w)) score += 0.5; });
     return { f, score };
   }).filter((x) => x.score > 0).sort((a, b) => b.score - a.score);
@@ -1243,8 +1255,8 @@ function offlineAnswer(q) {
     addMsg("bot", res[0].f.a);
     setChips(res.slice(1, 4).map((x) => x.f.q).concat(res.length < 2 ? FAQ_SUGGEST.slice(0, 2) : []).slice(0, 3));
   } else {
-    addMsg("bot", "Mình chưa có câu trả lời sẵn cho câu hỏi này. 🙏\nBạn thử hỏi theo các chủ đề gợi ý bên dưới, hoặc hỏi trực tiếp cha xứ nhé.\n\n*Khi Trợ lý AI được bật (xem README), mình sẽ trả lời được mọi câu hỏi.*");
-    setChips(FAQ.filter((f) => f.cat === (/(cuoi|hon|vo|chong|ly)/.test(strip(q)) ? "Hôn nhân" : "Đời sống")).slice(0, 4).map((f) => f.q));
+    addMsg("bot", "Mình chưa có câu trả lời sẵn cho câu hỏi này. 🙏\nBạn thử diễn đạt khác, chọn một **chủ đề** bên dưới, hoặc hỏi trực tiếp cha xứ nhé.\n\n*Khi Trợ lý AI được bật (xem README), mình sẽ trả lời được mọi câu hỏi.*");
+    showTopics();
   }
 }
 async function ask(q) {
@@ -1270,22 +1282,28 @@ async function ask(q) {
     aiMode = false;
   }
   aiMode = false;
-  $("chatMode").textContent = "Hỏi đáp có sẵn · hôn nhân & đời sống đức tin";
+  $("chatMode").textContent = `Hỏi đáp có sẵn · ${FAQ.length} câu hỏi về đức tin`;
   await new Promise((r) => setTimeout(r, 450));
   typing.remove();
   offlineAnswer(q);
   chatHistory.push({ role: "assistant", content: "(đã trả lời từ bộ hỏi đáp)" });
 }
-function openChat() {
-  chat.hidden = false; $("chatFab").classList.add("hide");
+function openChat(question, cat) {
+  chat.hidden = false; $("chatFab").classList.add("hide"); hideNudge(true);
   if (!chatBody.children.length) welcome();
-  setTimeout(() => chatInput.focus(), 100);
+  if (question) ask(question); else if (cat) showCat(cat);
+  else if (!matchMedia("(pointer: coarse)").matches) setTimeout(() => chatInput.focus(), 100);
 }
+window.openChat = openChat;
 function closeChat() { chat.hidden = true; $("chatFab").classList.remove("hide"); }
-$("chatFab").addEventListener("click", openChat);
+$("chatFab").addEventListener("click", () => openChat());
 $("chatClose").addEventListener("click", closeChat);
 $("chatClear").addEventListener("click", welcome);
-$("chatChips").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) ask(b.textContent); });
+$("chatChips").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.topics) showTopics(); else if (b.dataset.cat) showCat(b.dataset.cat); else ask(b.textContent);
+});
+chatBody.addEventListener("click", (e) => { const b = e.target.closest("[data-q]"); if (b) ask(b.dataset.q); });
 $("chatForm").addEventListener("submit", (e) => { e.preventDefault(); ask(chatInput.value); });
 chatInput.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); ask(chatInput.value); } });
 chatInput.addEventListener("input", () => { chatInput.style.height = "auto"; chatInput.style.height = Math.min(chatInput.scrollHeight, 120) + "px"; });
@@ -1330,3 +1348,47 @@ $("installBtn").addEventListener("click", async () => {
 if ("serviceWorker" in navigator && location.protocol === "https:") {
   addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
 }
+
+// ---------- Lời mời từ nút trợ lý ----------
+const nudge = $("chatNudge");
+function hideNudge(forever) { nudge.hidden = true; if (forever) try { sessionStorage.setItem("ch-nudge", "1"); } catch (e) {} }
+try { if (!sessionStorage.getItem("ch-nudge")) setTimeout(() => { if (chat.hidden && sheet.hidden) { nudge.hidden = false; setTimeout(() => hideNudge(), 12000); } }, 9000); } catch (e) {}
+nudge.addEventListener("click", (e) => { if (e.target.closest(".nudge__x")) hideNudge(true); else openChat(); });
+
+// ---------- Mục "Hỏi đáp đức tin" trên trang ----------
+(() => {
+  const form = $("askForm"); if (!form) return;
+  const input = $("askInput"), sug = $("askSug"), cats = $("askCats"), list = $("askList");
+  $("askCount").textContent = FAQ.length; $("askCatCount").textContent = FAQ_CATS.length;
+  let cur = FAQ_CATS[0].cat;
+  cats.innerHTML = FAQ_CATS.map((c, i) => `<button type="button" class="ask-cat${i ? "" : " active"}" data-cat="${esc2(c.cat)}" style="--cc:${c.c};animation-delay:${i * 50}ms">
+    <span class="ask-cat__ic">${c.icon}</span><b>${esc2(c.cat)}</b><small>${FAQ.filter((f) => f.cat === c.cat).length} câu hỏi</small></button>`).join("");
+  function renderList() {
+    const c = FAQ_CATS.find((x) => x.cat === cur);
+    list.style.setProperty("--cc", c.c);
+    list.innerHTML = `<h4>${c.icon} ${esc2(cur)}</h4><div class="ask-qs">${FAQ.filter((f) => f.cat === cur).map((f, i) =>
+      `<button type="button" data-ask="${esc2(f.q)}" style="animation-delay:${i * 35}ms"><span>${esc2(f.q)}</span><i>→</i></button>`).join("")}</div>`;
+  }
+  renderList();
+  cats.addEventListener("click", (e) => {
+    const b = e.target.closest(".ask-cat"); if (!b) return;
+    cats.querySelectorAll(".ask-cat").forEach((x) => x.classList.toggle("active", x === b));
+    cur = b.dataset.cat; renderList();
+    if (matchMedia("(max-width: 760px)").matches) list.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  document.addEventListener("click", (e) => { const b = e.target.closest("[data-ask]"); if (b) { e.preventDefault(); if (sug.contains(b)) { input.value = ""; sug.hidden = true; } openChat(b.dataset.ask); } });
+  input.addEventListener("input", () => {
+    const v = input.value.trim();
+    if (v.length < 2) { sug.hidden = true; return; }
+    const res = faqSearch(v).slice(0, 5);
+    sug.innerHTML = res.length ? res.map((r) => `<button type="button" data-ask="${esc2(r.f.q)}">🔎 ${esc2(r.f.q)}</button>`).join("") : `<p>Bấm “Hỏi ngay” để gửi câu hỏi cho trợ lý.</p>`;
+    sug.hidden = false;
+  });
+  input.addEventListener("blur", () => setTimeout(() => (sug.hidden = true), 200));
+  form.addEventListener("submit", (e) => { e.preventDefault(); const v = input.value.trim(); if (!v) { input.focus(); return; } input.value = ""; sug.hidden = true; openChat(v); });
+  // Câu hỏi nổi bật chạy vòng
+  const hot = ["Xưng tội thế nào cho đúng?", "Người Công giáo thờ Đức Mẹ phải không?", "Người Công giáo có được lấy người không Công giáo không?", "Người Công giáo có được đốt vàng mã không?", "Thế nào là tội trọng, tội nhẹ?", "Ly dị rồi có được tái hôn trong Nhà thờ không?", "Muốn theo đạo Công giáo thì làm sao?", "Nên bắt đầu đọc Kinh Thánh từ đâu?"].filter((q) => FAQ.some((f) => f.q === q));
+  let hi = 0; const hotEl = $("askHot");
+  const showHot = () => { hotEl.innerHTML = `<button type="button" data-ask="${esc2(hot[hi])}">“${esc2(hot[hi])}”</button>`; hi = (hi + 1) % hot.length; };
+  showHot(); setInterval(() => { if (!document.hidden) showHot(); }, 4200);
+})();
