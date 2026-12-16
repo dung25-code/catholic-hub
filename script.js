@@ -1060,8 +1060,16 @@ function psalterWeek(date) {
   return ["I", "II", "III", "IV"][(wk - 1) % 4];
 }
 
-// --- Kinh Phụng Vụ ---
-const KPV_URL = "https://i-catholic.org/kinh-phung-vu";
+// --- Kinh Phụng Vụ: mở thẳng đúng giờ kinh, đúng ngày trên kpv.vn (Nhóm Phiên dịch Các Giờ Kinh Phụng vụ) ---
+const KPV_HOUR = { sach: "office_of_readings", sang: "lauds", ba: "terce", sau: "sext", chin: "none", chieu: "vespers", toi: "compline" };
+function kpvUrl(x, date) {
+  const d = date ? new Date(date) : new Date();
+  if (!date && x.id === "toi" && d.getHours() < 4) d.setDate(d.getDate() - 1); // Kinh Tối sau nửa đêm vẫn là của ngày hôm trước
+  const ds = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  return `https://kpv.vn/liturgy/hours?date=${ds}&hour=${KPV_HOUR[x.id] || "lauds"}`;
+}
+const KPV_URL = "https://kpv.vn/liturgy/hours";
+function openHour(x) { openReader(kpvUrl(x), `${x.n} hôm nay`); }
 function currentHour() {
   const now = new Date(), h = now.getHours() + now.getMinutes() / 60;
   const hh = h < 5 ? h + 24 : h;
@@ -1070,17 +1078,21 @@ function currentHour() {
 function buildHour(x) {
   return { color: "#6b3fa0", icon: x.icon, eyebrow: "Các Giờ Kinh Phụng vụ", title: x.n, chips: [x.t],
     body: sec("Ý NGHĨA", x.y) + sec("CẤU TRÚC GIỜ KINH", x.parts, 60) +
-      `<section class="sheet__sec" style="animation-delay:120ms"><button class="sheet__more" data-read="${KPV_URL}" data-title="Kinh Phụng Vụ hôm nay">Đọc ${x.n} hôm nay →</button></section>`,
+      `<section class="sheet__sec" style="animation-delay:120ms"><button class="sheet__more" data-read="${kpvUrl(x)}" data-title="${x.n} hôm nay">Đọc ${x.n} hôm nay →</button></section>`,
     share: `${x.n} (${x.t})\n${x.y}\n${x.parts}` };
 }
 (() => {
   const L = liturgy(todayReal), cur = currentHour(), pw = psalterWeek(todayReal);
   $("hoursNow").innerHTML = `<span class="hours-now__icon">${cur.icon}</span>
-    <div><small>Giờ kinh lúc này</small><b>${cur.n}</b><p>${L.title}${pw ? ` · Thánh vịnh tuần ${pw}` : ""}</p><span class="chip">${cur.y}</span></div>`;
-  $("hoursGrid").innerHTML = HOURS.map((x, i) => `<button class="hour ${x === cur ? "now" : ""}" data-i="${i}" style="animation-delay:${i * 50}ms"><span>${x.icon}</span><b>${x.n}</b><small>${x.t}</small></button>`).join("");
-  $("hoursGrid").addEventListener("click", (e) => { const b = e.target.closest(".hour"); if (b) openSheet(HOURS, +b.dataset.i, buildHour); });
+    <div><small>Giờ kinh lúc này</small><b>${cur.n}</b><p>${L.title}${pw ? ` · Thánh vịnh tuần ${pw}` : ""}</p><span class="chip">${cur.y}</span>
+    <span class="hours-now__go">Đọc ngay ${cur.n} →</span></div>`;
+  $("hoursNow").setAttribute("role", "button"); $("hoursNow").tabIndex = 0; $("hoursNow").classList.add("is-link");
+  $("hoursNow").addEventListener("click", () => openHour(currentHour()));
+  $("hoursNow").addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openHour(currentHour()); } });
+  $("hoursGrid").innerHTML = HOURS.map((x, i) => `<button class="hour ${x === cur ? "now" : ""}" data-i="${i}" style="animation-delay:${i * 50}ms" aria-label="Đọc ${x.n} hôm nay"><span>${x.icon}</span><b>${x.n}</b><small>${x.t}</small><em class="hour__go">Đọc →</em></button>`).join("");
+  $("hoursGrid").addEventListener("click", (e) => { const b = e.target.closest(".hour"); if (b) openHour(HOURS[+b.dataset.i]); });
   $("kpvGuide").addEventListener("click", () => openSheet(GUIDES, GUIDES.findIndex((g) => g.id === "kinhphungvu"), buildGuide));
-  $("openKpv").addEventListener("click", () => openReader(KPV_URL, "Kinh Phụng Vụ hôm nay"));
+  $("openKpv").addEventListener("click", () => openHour(currentHour()));
 })();
 
 // --- Khung đọc trang ngay trong app ---
@@ -1288,7 +1300,7 @@ const PAGES = {
       <li>Web dùng <b>Vercel Web Analytics</b> để đếm lượt xem trang một cách ẩn danh (không dùng cookie, không nhận diện cá nhân), giúp biết mục nào hữu ích để phát triển tiếp.</li>
       <li><b>Vị trí</b> chỉ được dùng khi bạn bấm “Nhà thờ gần tôi”, để Google Maps hiển thị bản đồ; web không lưu vị trí.</li>
       <li><b>Trợ lý AI</b>: câu hỏi bạn gõ được gửi tới máy chủ của web và dịch vụ AI (Anthropic) để tạo câu trả lời; web không lưu lại lịch sử trò chuyện. Xin đừng nhập thông tin cá nhân nhạy cảm.</li>
-      <li>Bản đồ (Google Maps), phông chữ (Google Fonts) và tin tức (Vatican News, HĐGMVN, i-catholic) do các bên đó cung cấp; khi dùng, chính sách riêng tư của họ được áp dụng.</li>
+      <li>Bản đồ (Google Maps), phông chữ (Google Fonts) và tin tức (Vatican News, HĐGMVN, i-catholic), các giờ kinh (kpv.vn) do các bên đó cung cấp; khi dùng, chính sách riêng tư của họ được áp dụng.</li>
       <li>Web không dùng quảng cáo và không theo dõi người dùng.</li></ul></section>
       <section class="sheet__sec"><p>Mọi thắc mắc xin liên hệ: <b>anhdung260405@gmail.com</b></p></section>`,
     share: "Chính sách quyền riêng tư – Catholic Hub" },

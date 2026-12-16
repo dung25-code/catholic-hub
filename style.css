@@ -1013,3 +1013,9 @@ img, svg, video, iframe { max-width: 100%; }
 .fb-done p { color: var(--ink-soft); max-width: 420px; }
 .footer__links button[data-feedback] { font: inherit; }
 @media (max-width: 560px) { .fb__row { grid-template-columns: 1fr; } .fb__types span { font-size: .85rem; padding: .6rem .5rem; } }
+
+/* Giờ kinh: bấm để đọc ngay */
+.hours-now.is-link { cursor: pointer; transition: transform .2s, box-shadow .2s; }
+.hours-now.is-link:hover { transform: translateY(-2px); }
+.hours-now__go { display: inline-block; margin: .45rem 0 0 .5rem; padding: .25rem .8rem; border-radius: 999px; background: var(--gold); color: #fff; font-size: .82rem; font-weight: 700; }
+.hour__go { display: block; margin-top: .35rem; font-style: normal; font-size: .75rem; font-weight: 700; letter-spacing: .04em; color: var(--gold); opacity: .85; }

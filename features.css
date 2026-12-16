@@ -250,3 +250,15 @@ html.dark .mys-set.is-today { background: linear-gradient(160deg, #2a2016, var(-
   #prayers .tab { flex-shrink: 0; scroll-snap-align: start; padding: .5rem .95rem; font-size: .88rem; }
   .listen-btn--float { float: none; display: inline-block; margin: 0 0 .6rem; }
 }
+
+/* Trình phát bản đọc Lời Chúa */
+.word__player { display: flex; align-items: center; gap: .8rem; margin-top: .9rem; padding: .7rem .9rem; border-radius: 16px; background: var(--cream); border: 1px solid var(--line); }
+.word__player[hidden] { display: none; }
+.word__pp { flex: 0 0 44px; height: 44px; border-radius: 50%; border: 0; background: var(--gold); color: #fff; font-size: 1.05rem; cursor: pointer; box-shadow: 0 6px 16px rgba(184,145,63,.35); }
+.word__track { flex: 1; min-width: 0; }
+.word__bar { height: 8px; border-radius: 99px; background: rgba(184,145,63,.18); cursor: pointer; overflow: hidden; }
+.word__bar span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--gold-dark, #8a6a3a), var(--gold)); border-radius: 99px; transition: width .25s linear; }
+.word__meta { display: flex; justify-content: space-between; gap: .6rem; margin-top: .35rem; font-size: .75rem; color: var(--ink-soft); }
+.word__meta span:last-child { white-space: nowrap; flex-shrink: 0; font-variant-numeric: tabular-nums; }
+.word__meta span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html.dark .word__player { background: rgba(255,255,255,.04); }

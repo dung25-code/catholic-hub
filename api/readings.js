@@ -49,7 +49,11 @@ module.exports = async (req, res) => {
   try {
     const r = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0 (CatholicHub)" } });
     if (!r.ok) return res.status(404).json({ error: "Chưa có Lời Chúa cho ngày này", url });
-    const p = parse(await r.text());
+    const raw = await r.text();
+    const p = parse(raw);
+    // Bản âm thanh chính thức đọc Lời Chúa của ngày (phát trực tiếp từ máy chủ Vatican News)
+    const au = raw.match(/https:\/\/media\.vaticannews\.va\/media\d*\/audio\/[A-Za-z0-9_\/.-]+\.mp3/);
+    if (au) p.audio = au[0];
     if (!p.items.length) return res.status(502).json({ error: "Không đọc được trang nguồn", url });
     const data = { date: d, ...p, url, source: "Vatican News tiếng Việt" };
     cache.set(d, { t: Date.now(), data });
