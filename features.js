@@ -172,6 +172,12 @@
       <div class="word__actions">
         <a class="btn btn--gold btn--small" id="wOpen" target="_blank" rel="noopener">Đọc toàn văn <span class="btn__arrow">↗</span></a>
         <button class="btn btn--outline btn--small" id="wImg">📷 Tạo ảnh chia sẻ</button>
+        <button type="button" class="btn btn--outline btn--small" id="wListen">🔊 Nghe Lời Chúa</button>
+      </div>
+      <div class="word__player" id="wPlayer" hidden>
+        <button type="button" class="word__pp" id="wPP" aria-label="Phát / tạm dừng">⏸</button>
+        <div class="word__track"><div class="word__bar" id="wBar"><span id="wProg"></span></div>
+          <div class="word__meta"><span>Bản đọc chính thức · Vatican News</span><span id="wTime">0:00</span></div></div>
       </div>
       <p class="word__src">Tóm tắt từ <b>Vatican News tiếng Việt</b> · Bản dịch của Nhóm Phiên dịch Các Giờ Kinh Phụng vụ</p>
     </div>`);
@@ -209,6 +215,39 @@
       const v = VERSES[(today().getDate() + today().getMonth() * 31) % VERSES.length];
       shareVerse({ label: "Lời Chúa", text: v[0], ref: v[1], color: seasonHex() }, e.currentTarget);
     });
+    // Nghe bản đọc Lời Chúa chính thức của Vatican News (không đọc chữ trên màn hình)
+    const au = new Audio(); au.preload = "none";
+    const mmss = (t) => isFinite(t) ? `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}` : "–:––";
+    const ui = () => {
+      const playing = !au.paused && !au.ended;
+      $("wListen").innerHTML = playing ? "⏸ Tạm dừng" : (au.currentTime > 0 && !au.ended ? "▶ Nghe tiếp" : "🔊 Nghe Lời Chúa");
+      $("wListen").classList.toggle("is-speaking", playing);
+      $("wPP").textContent = playing ? "⏸" : "▶";
+      $("wProg").style.width = au.duration ? `${(au.currentTime / au.duration) * 100}%` : "0";
+      $("wTime").textContent = `${mmss(au.currentTime)} / ${mmss(au.duration)}`;
+    };
+    ["play", "pause", "ended", "timeupdate", "loadedmetadata"].forEach((ev) => au.addEventListener(ev, ui));
+    au.addEventListener("waiting", () => { $("wListen").innerHTML = "⏳ Đang tải…"; });
+    au.addEventListener("error", () => { if (!au.src) return; $("wPlayer").hidden = true; ui(); toast("Không phát được bản đọc – mở trang Vatican News để nghe"); });
+    const toggle = async () => {
+      if (!wordData || !wordData.audio) {
+        toast(wordData ? "Ngày này Vatican News chưa có bản đọc – mở trang toàn văn" : "Đang tải Lời Chúa, bạn thử lại sau giây lát");
+        if (wordData) window.open($("wOpen").href, "_blank", "noopener");
+        return;
+      }
+      if (au.src !== wordData.audio) { au.src = wordData.audio; au.currentTime = 0; }
+      if (au.paused) {
+        $("wPlayer").hidden = false;
+        if ("mediaSession" in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: `Lời Chúa – ${wordData.day || $("wDay").textContent}`, artist: "Vatican News tiếng Việt", album: "Catholic Hub" });
+        try { await au.play(); } catch (err) { if (err.name !== "AbortError") toast("Không phát được bản đọc – mở trang Vatican News để nghe"); }
+      } else au.pause();
+    };
+    $("wListen").addEventListener("click", toggle);
+    $("wPP").addEventListener("click", toggle);
+    $("wBar").addEventListener("click", (e) => { if (!au.duration) return; const r = e.currentTarget.getBoundingClientRect(); au.currentTime = ((e.clientX - r.left) / r.width) * au.duration; });
+    // Đổi ngày → dừng bản đọc cũ
+    new MutationObserver(() => { if (au.src && wordData && au.src !== wordData.audio) { au.pause(); au.removeAttribute("src"); au.load(); $("wPlayer").hidden = true; ui(); } })
+      .observe($("wDay"), { childList: true, characterData: true, subtree: true });
   }
 
   // =======================================================
