@@ -393,7 +393,6 @@ button { font: inherit; }
 @keyframes sheetOut { to { opacity: 0; transform: translateY(30px) scale(.97); } }
 .sheet__head { position: relative; padding: 2.2rem 2rem 1.6rem; text-align: center; color: #fff8ea; overflow: hidden;
   background: radial-gradient(circle at 50% -20%, rgba(255,255,255,.25), transparent 60%), linear-gradient(135deg, var(--sc, #6b3fa0), #2b2418 130%); }
-.sheet__head::after { content: "✝"; position: absolute; right: 1.2rem; bottom: -2.2rem; font-size: 8rem; color: rgba(255,255,255,.07); }
 .sheet__icon { width: 74px; height: 74px; margin: 0 auto .8rem; border-radius: 50%; display: grid; place-items: center; font-size: 2.1rem; background: rgba(255,255,255,.14); box-shadow: 0 0 0 6px rgba(255,255,255,.08), 0 0 30px rgba(255,255,255,.2); animation: float 4s ease-in-out infinite; font-family: var(--serif); font-weight: 700; color: #fff7e0; }
 @keyframes float { 50% { transform: translateY(-5px); } }
 .sheet__eyebrow { font-size: .74rem; letter-spacing: .25em; text-transform: uppercase; opacity: .85; }
