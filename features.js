@@ -343,27 +343,29 @@
   // 6b. ĐÀNG THÁNH GIÁ
   // =======================================================
   let sIdx = -1; // -1 = lời mở đầu, 14 = kết thúc
+  const NOI = ["nhất", "hai", "ba", "bốn", "năm", "sáu", "bảy", "tám", "chín", "mười", "mười một", "mười hai", "mười ba", "mười bốn"];
+  const ST_VR = `<p class="st__v"><b>X.</b> Chúng con thờ lạy và ngợi khen Chúa Kitô.<br><b>Đ.</b> Vì Chúa đã dùng thánh giá mà cứu chuộc loài người.</p>`;
   function stationsHTML() {
-    const dots = STATIONS.map((_, i) => `<button type="button" class="st__dot ${i === sIdx ? "now" : i < sIdx ? "on" : ""}" data-act="s-go" data-i="${i}" aria-label="Chặng ${i + 1}">${i + 1}</button>`).join("");
+    const dots = STATIONS.map((_, i) => `<button type="button" class="st__dot ${i === sIdx ? "now" : i < sIdx ? "on" : ""}" data-act="s-go" data-i="${i}" aria-label="Nơi thứ ${NOI[i]}">${i + 1}</button>`).join("");
     let card;
-    if (sIdx < 0) card = `<p class="st__no">Mở đầu</p><h4 class="st__t">Cùng đi với Chúa trên đường Thập Giá</h4><p class="st__r">Lạy Chúa Giêsu, chúng con muốn đi theo Chúa trên con đường yêu thương và hy sinh. Xin cho mỗi chặng đường hôm nay chạm đến trái tim chúng con.</p>`;
-    else if (sIdx >= STATIONS.length) card = `<p class="st__no">Kết thúc</p><h4 class="st__t">Tạ ơn Chúa</h4><p class="st__r">Lạy Chúa Giêsu, cảm tạ Chúa đã yêu chúng con đến cùng. Xin cho chúng con biết sống tình yêu ấy mỗi ngày. Đọc 1 Kinh Lạy Cha, 1 Kinh Kính Mừng, 1 Kinh Sáng Danh theo ý Đức Thánh Cha.</p>`;
+    if (sIdx < 0) card = `<p class="st__no">Kinh mở đầu</p><h4 class="st__t">Kinh Ngắm Đàng Thánh Giá</h4><p class="st__r">${esc2(STATIONS_OPEN)}</p>
+      <p class="st__hint">Trước mỗi nơi đọc:</p>${ST_VR}`;
+    else if (sIdx >= STATIONS.length) card = `<p class="st__no">Kết thúc</p><h4 class="st__t">Quỳ đọc</h4><p class="st__r">Một kinh Lạy Cha.<br>Một kinh Tin Kính.</p>`;
     else {
-      const [t, ref, r, p] = STATIONS[sIdx];
-      card = `<p class="st__no">Chặng thứ ${sIdx + 1}</p><h4 class="st__t">${esc2(t)}</h4>
-        <p class="st__v"><b>℣.</b> Lạy Chúa Giêsu Kitô, chúng con thờ lạy và ngợi khen Chúa.<br><b>℟.</b> Vì Chúa đã dùng Thánh Giá thánh Chúa mà chuộc tội cho thiên hạ.</p>
-        <p class="st__ref">Lời Chúa: ${esc2(ref)}</p><p class="st__r">${esc2(r)}</p><p class="st__p">🙏 ${esc2(p)}</p>`;
+      const [t, r, p] = STATIONS[sIdx];
+      card = `<p class="st__no">Nơi thứ ${NOI[sIdx]}</p>${ST_VR}<h4 class="st__t">${esc2(t)}</h4>
+        <p class="st__r">${esc2(r)}</p>${p ? `<p class="st__p">🙏 ${esc2(p)}</p>` : ""}`;
     }
     return `<div data-tool-root class="st">
       <div class="st__dots">${dots}</div>
       <div class="st__card">${card}</div>
-      <div class="tool-nav"><button type="button" class="btn btn--outline btn--small" data-act="s-prev" ${sIdx < 0 ? "disabled" : ""}>‹ Chặng trước</button>
-        <button type="button" class="btn btn--gold btn--small" data-act="s-next" ${sIdx >= STATIONS.length ? "disabled" : ""}>${sIdx < 0 ? "Bắt đầu" : sIdx === STATIONS.length - 1 ? "Kết thúc" : "Chặng sau ›"}</button></div>
-      <p class="tool-note">Suy niệm ngắn do Catholic Hub soạn. Đặc biệt nên đi Đàng Thánh Giá vào các ngày thứ Sáu Mùa Chay.</p>
+      <div class="tool-nav"><button type="button" class="btn btn--outline btn--small" data-act="s-prev" ${sIdx < 0 ? "disabled" : ""}>‹ Nơi trước</button>
+        <button type="button" class="btn btn--gold btn--small" data-act="s-next" ${sIdx >= STATIONS.length ? "disabled" : ""}>${sIdx < 0 ? "Bắt đầu" : sIdx === STATIONS.length - 1 ? "Kết thúc" : "Nơi sau ›"}</button></div>
+      <p class="tool-note">Kinh Ngắm Đàng Thánh Giá – bản kinh truyền thống của Giáo hội Việt Nam. Đặc biệt nên đi Đàng Thánh Giá vào các ngày thứ Sáu Mùa Chay.</p>
     </div>`;
   }
   function openStations() {
-    openTool("stations", () => ({ color: "#7a1a12", icon: "✝️", eyebrow: "MÙA CHAY · THỨ SÁU", title: "Đàng Thánh Giá", chips: ["14 chặng", "Khoảng 20 phút"], body: stationsHTML() }));
+    openTool("stations", () => ({ color: "#7a1a12", icon: "✝️", eyebrow: "MÙA CHAY · THỨ SÁU", title: "Đàng Thánh Giá", chips: ["14 nơi", "Kinh ngắm truyền thống"], body: stationsHTML() }));
   }
 
   // =======================================================

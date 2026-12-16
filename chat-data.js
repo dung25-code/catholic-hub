@@ -84,7 +84,7 @@ const FAQ = [
     a: "Tên thánh là tên một vị thánh mà bạn chọn làm **bổn mạng** để noi gương và xin cầu bầu. Hãy chọn vị thánh có đời sống hoặc nhân đức bạn muốn học theo.\n\nBạn có thể tham khảo mục *Hạnh các thánh* trong app, gồm cả các Thánh Tử đạo Việt Nam." },
   { cat: "Đời sống", q: "Cầu nguyện hằng ngày thế nào cho đơn giản?",
     k: "cau nguyen, doc kinh, hang ngay, buoi sang, buoi toi",
-    a: "Một nhịp cầu nguyện đơn giản:\n- **Buổi sáng**: làm Dấu Thánh Giá, dâng ngày cho Chúa.\n- **Trong ngày**: đọc bài Tin Mừng, dừng lại vài phút suy niệm.\n- **Buổi tối**: xét mình, cảm tạ, đọc Kinh Lạy Cha, Kính Mừng; lần một chục Mân Côi.\n\nApp có sẵn *Kinh căn bản* (kèm các kinh và mầu nhiệm lần chuỗi Mân Côi) và *Kinh Phụng Vụ* để bạn bắt đầu." },
+    a: "Một nhịp cầu nguyện đơn giản:\n- **Buổi sáng**: làm Dấu Thánh Giá, dâng ngày cho Chúa.\n- **Trong ngày**: đọc bài Tin Mừng, dừng lại vài phút suy niệm.\n- **Buổi tối**: xét mình, cảm tạ, đọc Kinh Lạy Cha, Kính Mừng; lần một chục Mân Côi.\n\nApp có sẵn *Kinh Sáng Tối Gia Đình* (theo Sách Kinh TGP Hà Nội, kèm lần chuỗi Mân Côi) và *Kinh Phụng Vụ* để bạn bắt đầu." },
   { cat: "Đời sống", q: "Trẻ em mất khi chưa rửa tội thì sao?",
     k: "chua rua toi, tre em mat, say thai, mat con",
     a: "Giáo hội phó thác các em cho **lòng thương xót của Thiên Chúa**, Đấng muốn mọi người được cứu độ, và hy vọng có con đường cứu độ cho các em (Giáo lý Hội Thánh Công giáo, số 1261).\n\nNếu bạn đang trải qua mất mát này, xin gửi đến bạn sự cảm thông sâu sắc. Hãy tìm gặp linh mục để được an ủi và cầu nguyện cho em." },

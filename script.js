@@ -247,10 +247,17 @@ document.querySelectorAll(".tab").forEach((t) =>
     t.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
   })
 );
+// Mở sẵn Kinh Sáng (trước 12 giờ) hoặc Kinh Tối (từ 12 giờ trưa)
+{ const h = new Date().getHours(), id = h >= 12 || h < 4 ? "pToi" : "pSang", tb = document.querySelector(`#prayers .tab[data-tab="${id}"]`);
+  if (tb && $(id)) { document.querySelectorAll("#prayers .tab").forEach((x) => x.classList.toggle("active", x === tb)); document.querySelectorAll("#prayers .prayer").forEach((x) => x.classList.toggle("active", x.id === id)); } }
 { const at = document.querySelector("#prayers .tab.active"); if (at) { const box = at.parentElement; requestAnimationFrame(() => { box.scrollLeft = at.offsetLeft - box.offsetLeft - (box.clientWidth - at.offsetWidth) / 2; }); } }
 $("copyPrayer").addEventListener("click", async () => {
-  const p = document.querySelector(".prayer.active");
-  const text = p.querySelector("h3").textContent + "\n" + p.querySelector("p").textContent.replace(/\s+/g, " ").trim();
+  const p = document.querySelector("#prayers .prayer.active"); if (!p) return;
+  const c = p.cloneNode(true); c.querySelectorAll(".kn-toc, .listen-btn").forEach((n) => n.remove());
+  c.querySelectorAll("details").forEach((d) => d.setAttribute("open", ""));
+  c.querySelectorAll(".kn h4").forEach((h) => { h.style.display = "block"; const n = h.querySelector(".kn__no"); if (n) n.textContent = n.textContent + ". "; });
+  const box = document.createElement("div"); box.style.cssText = "position:absolute;left:-10000px;top:0;width:600px"; box.appendChild(c); document.body.appendChild(box);
+  const text = c.innerText.replace(/\n{3,}/g, "\n\n").trim(); box.remove();
   try { await navigator.clipboard.writeText(text); toast("Đã sao chép lời kinh"); }
   catch { toast("Không sao chép được – hãy bôi đen để chép"); }
 });
@@ -288,6 +295,14 @@ const MYSTERIES = {
 };
 // CN: Mừng · T2: Vui · T3: Thương · T4: Mừng · T5: Sáng · T6: Thương · T7: Vui
 const BY_DAY = ["Năm Sự Mừng", "Năm Sự Vui", "Năm Sự Thương", "Năm Sự Mừng", "Năm Sự Sáng", "Năm Sự Thương", "Năm Sự Vui"];
+// Lần hạt trong Kinh Tối: đánh dấu và mở sẵn mầu nhiệm của hôm nay
+(() => {
+  const set = BY_DAY[todayReal.getDay()], box = document.querySelector(`.kn-mys[data-set="${set}"]`);
+  if (!box) return;
+  box.open = true; box.classList.add("is-today");
+  box.querySelector("summary b").insertAdjacentHTML("afterend", ' <span class="mys-set__tag">Hôm nay</span>');
+  if ($("mysToday")) $("mysToday").innerHTML = `Hôm nay (${WEEKDAY[todayReal.getDay()]}) suy ngắm <b>${set}</b>.`;
+})();
 // Bảng các mầu nhiệm trong mục Kinh căn bản
 (() => {
   const grid = $("mysGrid"); if (!grid) return;
@@ -322,7 +337,7 @@ document.querySelectorAll("main section[id]").forEach((s) => secObs.observe(s));
 
 const revObs = new IntersectionObserver((es) => es.forEach((e) => {
   if (e.isIntersecting) { e.target.classList.add("in"); revObs.unobserve(e.target); }
-}), { threshold: 0.12 });
+}), { threshold: 0, rootMargin: "0px 0px -8% 0px" }); // khối dài (như các kinh) vẫn hiện ngay khi lọt vào màn hình
 document.querySelectorAll(".reveal").forEach((el) => revObs.observe(el));
 
 // Gợn sóng khi bấm nút
