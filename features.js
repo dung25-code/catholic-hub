@@ -564,13 +564,6 @@
     openTool("remind", () => ({ color: "#1f3a8a", icon: "🔔", eyebrow: "ĐỪNG QUÊN CẦU NGUYỆN", title: "Nhắc giờ kinh", chips: ["Thêm vào lịch điện thoại"], body: remindHTML() }));
   }
 
-  // Nút "Thêm lễ buộc vào lịch" trong mục Lễ trọng
-  const legend = $("rankLegend");
-  if (legend) {
-    legend.insertAdjacentHTML("afterend", `<div class="holy-cal"><button type="button" class="btn btn--outline btn--small" id="holyCal">📅 Thêm các ngày lễ buộc vào lịch điện thoại</button></div>`);
-    $("holyCal").addEventListener("click", addHolyDaysToCalendar);
-  }
-
   // =======================================================
   // MỤC "ĐỒNG HÀNH MỖI NGÀY" – thẻ công cụ
   // =======================================================
