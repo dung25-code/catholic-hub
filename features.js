@@ -26,138 +26,6 @@
     .observe(body(), { childList: true });
 
   // =======================================================
-  // 8. NGHE ĐỌC (giọng tiếng Việt của máy) – đọc đúng chữ, ngắt nghỉ tự nhiên
-  // =======================================================
-  const BOOKS = {
-    "St": "Sáng thế", "Xh": "Xuất hành", "Lv": "Lêvi", "Ds": "Dân số", "Đnl": "Đệ nhị luật", "Gs": "Giôsuê", "Tl": "Thủ lãnh",
-    "Sm": "Samuen", "Sb": "Sử biên niên", "Er": "Étra", "Nkm": "Nơkhemia", "Tb": "Tôbia", "Gđt": "Giuđitha", "Et": "Étte",
-    "Mcb": "Macabê", "Tv": "Thánh vịnh", "Cn": "Châm ngôn", "Gv": "Giảng viên", "Dc": "Diễm ca", "Kn": "Khôn ngoan", "Hc": "Huấn ca",
-    "Is": "Isaia", "Gr": "Giêrêmia", "Ac": "Ai ca", "Br": "Barúc", "Ed": "Êdêkien", "Đn": "Đanien", "Hs": "Hôsê", "Ge": "Giôen",
-    "Am": "Amốt", "Ov": "Ôvađia", "Gn": "Giôna", "Mk": "Mikha", "Nk": "Nakhum", "Kb": "Khabacúc", "Xp": "Xôphônia", "Kg": "Khácgai",
-    "Dcr": "Dacaria", "Ml": "Malakhi", "Mt": "Mátthêu", "Mc": "Máccô", "Lc": "Luca", "Ga": "Gioan", "Cv": "Công vụ Tông đồ",
-    "Rm": "Rôma", "Cr": "Côrintô", "Gl": "Galát", "Ep": "Êphêxô", "Pl": "Philípphê", "Cl": "Côlôxê", "Tx": "Thêxalônica",
-    "Tm": "Timôthê", "Tt": "Titô", "Plm": "Philêmon", "Dt": "Do Thái", "Gc": "Giacôbê", "Pr": "Phêrô", "Gđ": "Giuđa", "Kh": "Khải huyền",
-    "V": "Các Vua", "G": "Gióp", "R": "Rút"
-  };
-  const ORD = { 1: "thứ nhất", 2: "thứ hai", 3: "thứ ba" };
-  const ABBR = [
-    [/(?<![\p{L}\d])ĐGH(?![\p{L}\d])/gu, "Đức Giáo hoàng"], [/(?<![\p{L}\d])HĐGM(VN)?(?![\p{L}\d])/gu, (m, vn) => "Hội đồng Giám mục" + (vn ? " Việt Nam" : "")], [/(?<![\p{L}\d])TGP(?![\p{L}\d])/gu, "Tổng giáo phận"],
-    [/(?<![\p{L}\d])GP(?![\p{L}\d])/gu, "giáo phận"], [/(?<![\p{L}\d])Gx\.?(?=\s)/gu, "giáo xứ"], [/(?<![\p{L}\d])Lm\.\s?/gu, "Linh mục "], [/(?<![\p{L}\d])Tgm\.?\s/gu, "Tổng giám mục "], [/(?<![\p{L}\d])Gm\.\s?/gu, "Giám mục "],
-    [/(?<![\p{L}\d])Đc\.?\s/gu, "Đức cha "], [/(?<![\p{L}\d])ĐTC(?![\p{L}\d])/gu, "Đức Thánh Cha"], [/(?<![\p{L}\d])GLHTCG(?![\p{L}\d])/gu, "Giáo lý Hội Thánh Công giáo"], [/(?<![\p{L}\d])TCN(?![\p{L}\d])/gu, "trước Công nguyên"],
-    [/(?<![\p{L}\d])CN(?![\p{L}\d])/gu, "Chúa Nhật"], [/(?<![\p{L}\d])Tp\.?\s/gu, "thành phố "], [/(?<![\p{L}\d])SN(?![\p{L}\d])/gu, "sinh nhật"], [/(?<![\p{L}\d])v\.v\.?/gu, "vân vân"], [/&/gu, " và "]
-  ];
-  function roman(t) {
-    const v = { I: 1, V: 5, X: 10, L: 50 }; let n = 0;
-    for (let i = 0; i < t.length; i++) { const a = v[t[i]], b = v[t[i + 1]] || 0; n += a < b ? -a : a; }
-    return n;
-  }
-  function verses(v) { // "6b-8.18.21b-25" → "6 đến 8, 18, 21 đến 25"
-    return v.replace(/(\d+)[a-e]+/g, "$1").replace(/\s*[-–]\s*/g, " đến ").replace(/\./g, ", ");
-  }
-  function normalizeVi(t) {
-    t = t.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}]/gu, " ")
-      .replace(/🔊 ?Nghe|⏹ ?Dừng/g, "");
-    // Đáp ca: "Đ. x Is 45,8" → "Đáp: xem Isaia 45, 8"
-    t = t.replace(/\(Đ\.?\s*(x\.?\s*)?/g, (m, x) => "(Đáp: " + (x ? "xem " : "")).replace(/(^|\n|\s)Đ\.\s/g, "$1Đáp. ").replace(/(^|\n)Đ:\s?/g, "$1Đáp: ");
-    // Trích dẫn Kinh Thánh: "1 Cr 13,4-7" / "Ga 3,16"
-    t = t.replace(/(?<![\p{L}\d])([123])\s?([A-ZĐ][a-zđ]{0,3})\s+(\d{1,3}),\s?([\dabcde.,\-–\s]*\d[a-e]*)/gu, (m, n, b, ch, vs) =>
-      BOOKS[b] ? `thư ${ORD[n] || n} ${BOOKS[b]}, chương ${ch}, câu ${verses(vs.trim())}` : m);
-    t = t.replace(/(?<![\p{L}\d])([A-ZĐ][a-zđ]{0,3})\s+(\d{1,3}),\s?([\dabcde.\-–]*\d[a-e]*(?:\s*và\s*[\dabcde.\-–]*\d[a-e]*)*)/gu, (m, b, ch, vs) =>
-      BOOKS[b] ? (b === "Tv" ? `Thánh vịnh ${ch}, câu ${verses(vs)}` : `${BOOKS[b]}, chương ${ch}, câu ${verses(vs)}`) : m);
-    for (const [re, rep] of ABBR) t = t.replace(re, rep);
-    // Chữ IN HOA (tiêu đề) → chữ thường để máy không đánh vần
-    t = t.replace(/(?<![\p{L}\d])\p{Lu}{2,}(?:[ \t]+\p{Lu}{2,})*(?![\p{L}\d])/gu, (m) => /^[IVXL]+$/.test(m) ? m : m.charAt(0) + m.slice(1).toLowerCase());
-    // Số La Mã: "Tuần III" → "tuần 3", "Gioan Phaolô II" → "Gioan Phaolô đệ nhị"
-    t = t.replace(/(?<![\p{L}\d])(?=[IVXL]{1,7}(?![\p{L}\d]))(L?X{0,3}(?:IX|IV|V?I{0,3}))(?![\p{L}\d])/gu, (m, r, off, str) => {
-      if (!m) return m; const n = roman(m); const prev = str.slice(Math.max(0, off - 12), off);
-      if (/(Gioan|Phaolô|Lêô|Piô|Bênêđictô|Grêgôriô|Clêmentê|Innocentê)\s$/.test(prev)) return n === 1 ? "đệ nhất" : n === 2 ? "đệ nhị" : n === 3 ? "đệ tam" : "thứ " + n;
-      return m.length === 1 && m !== "V" && !/(Tuần|tuần|Chương|chương|Phần|phần|thế kỷ|Thế kỷ|Mùa|số)\s$/.test(prev) ? m : String(n);
-    });
-    // Ngày, giờ
-    t = t.replace(/(ngày\s+)?\b(\d{1,2})\/(\d{1,2})\/(\d{4})\b/g, "ngày $2 tháng $3 năm $4").replace(/\b(\d{1,2})\/(\d{1,2})\b/g, "$1 tháng $2")
-      .replace(/\b(\d{1,2})\s?[:hg](\d{2})\b/g, (m, h, mi) => `${+h} giờ${+mi ? " " + +mi : ""}`).replace(/\b(\d{1,2})\s?[hg]\b/g, "$1 giờ");
-    t = t.replace(/(\d)\.(\d{3})\b/g, "$1$2"); // 1.500 → 1500
-    t = t.replace(/\s[-–—]\s/g, ", ").replace(/[“”"«»]/g, "").replace(/…|\.{3}/g, ". ").replace(/[•·→►▸]/g, ". ").replace(/\s*\/\s*/g, " hoặc ")
-      .replace(/[\[\]{}*_#|<>]/g, " ").replace(/\(\s*/g, ", ").replace(/\s*\)/g, ", ");
-    return t;
-  }
-  // Chia thành từng câu / từng dòng để máy ngừng nghỉ đúng chỗ
-  function chunks(text) {
-    const out = [];
-    normalizeVi(text).split(/\n+/).forEach((para) => {
-      para = para.replace(/\s+/g, " ").replace(/\s+([,.;:!?])/g, "$1").replace(/([,.;:!?])\1+/g, "$1").replace(/^[,.;:\s]+/, "").trim();
-      if (!para || !/[\p{L}\d]/u.test(para)) return;
-      const sents = para.match(/[^.!?;:]+[.!?;:]*/g) || [para];
-      sents.forEach((s) => {
-        s = s.trim(); if (!/[\p{L}\d]/u.test(s)) return;
-        while (s.length > 180) { // câu quá dài: ngắt ở dấu phẩy gần nhất
-          let cut = s.lastIndexOf(",", 180); if (cut < 60) cut = s.lastIndexOf(" ", 180); if (cut < 40) cut = 180;
-          out.push(s.slice(0, cut + 1).trim()); s = s.slice(cut + 1).trim();
-        }
-        if (s) out.push(/[.!?;:,]$/.test(s) ? s : s + ".");
-      });
-    });
-    return out;
-  }
-  // Lấy chữ cần đọc: bỏ nút bấm, ô nhập, nhãn trang trí
-  function readable(el) {
-    const box = document.createElement("div");
-    box.style.cssText = "position:absolute;left:-10000px;top:0;width:600px;white-space:normal";
-    const c = el.cloneNode(true);
-    c.querySelectorAll("button, input, select, textarea, svg, script, style, .listen-btn, .chip, .chips, [aria-hidden='true'], [data-no-read]").forEach((n) => n.remove());
-    box.appendChild(c); document.body.appendChild(box);
-    const t = c.innerText; box.remove(); return t;
-  }
-  let speakingBtn = null, speakSession = 0;
-  function viVoice() {
-    const vs = (speechSynthesis.getVoices() || []).filter((v) => /^vi/i.test(v.lang));
-    const score = (v) => (/natural|neural|premium|enhanced|online/i.test(v.name) ? 4 : 0) + (/google/i.test(v.name) ? 3 : 0) + (/linh|hoaimy|an\b/i.test(v.name) ? 2 : 0) + (v.localService ? 0 : 1);
-    return vs.sort((a, b) => score(b) - score(a))[0];
-  }
-  if ("speechSynthesis" in window) { speechSynthesis.getVoices(); speechSynthesis.addEventListener?.("voiceschanged", () => speechSynthesis.getVoices()); }
-  function resetBtn(btn) { if (btn) { btn.classList.remove("is-speaking"); if (btn.dataset.label) btn.innerHTML = btn.dataset.label; } }
-  function speak(text, btn) {
-    if (!("speechSynthesis" in window)) return toast("Trình duyệt này chưa hỗ trợ đọc to");
-    if (speakingBtn === btn && speechSynthesis.speaking) { stopSpeak(); return; }
-    stopSpeak(); window.chPauseWord?.();
-    const parts = chunks(text); if (!parts.length) return;
-    const v = viVoice(); if (!v) toast("Máy chưa có giọng đọc tiếng Việt – có thể đọc chưa chuẩn");
-    const id = ++speakSession;
-    speakingBtn = btn || null;
-    if (btn) { btn.dataset.label = btn.dataset.label || btn.innerHTML; btn.classList.add("is-speaking"); btn.innerHTML = "⏹ Dừng"; }
-    // Xếp hàng tất cả câu ngay trong lúc bấm (iPhone chỉ cho phép đọc khi người dùng bấm)
-    parts.forEach((p, i) => {
-      const u = new SpeechSynthesisUtterance(p);
-      u.lang = "vi-VN"; if (v) u.voice = v;
-      u.rate = 0.9; u.pitch = 1;
-      if (i === parts.length - 1) u.onend = () => { if (id === speakSession) { resetBtn(btn); speakingBtn = null; } };
-      u.onerror = (e) => { if (e.error !== "interrupted" && e.error !== "canceled" && id === speakSession) { resetBtn(btn); speakingBtn = null; } };
-      speechSynthesis.speak(u);
-    });
-  }
-  function stopSpeak() {
-    speakSession++;
-    if ("speechSynthesis" in window) speechSynthesis.cancel();
-    resetBtn(speakingBtn); speakingBtn = null;
-  }
-  window.chSpeak = speak;
-  window.chSpeakText = chunks; // để kiểm tra
-  new MutationObserver(() => { if (sheet.hidden) stopSpeak(); }).observe(sheet, { attributes: true, attributeFilter: ["hidden"] });
-  const listenBtn = (cls = "") => `<button type="button" class="listen-btn ${cls}" aria-label="Nghe đọc">🔊 Nghe</button>`;
-
-  // Nút nghe cho các kinh căn bản
-  document.querySelectorAll("#prayers .prayer").forEach((p) => {
-    p.insertAdjacentHTML("afterbegin", listenBtn("listen-btn--float"));
-    p.querySelector(".listen-btn").addEventListener("click", (e) => speak(readable(p), e.currentTarget));
-  });
-  // Nút nghe ở chân bảng chi tiết
-  const foot = document.querySelector(".sheet__foot");
-  if (foot) {
-    foot.insertAdjacentHTML("afterbegin", `<button class="icon-btn listen-icon" id="sheetListen" aria-label="Nghe đọc nội dung">🔊</button>`);
-    $("sheetListen").addEventListener("click", (e) => speak(`${$("sheetTitle").textContent}.\n${readable(body())}`, e.currentTarget));
-  }
-
-  // =======================================================
   // 2. TẠO ẢNH LỜI CHÚA ĐỂ CHIA SẺ
   // =======================================================
   function wrap(ctx, text, maxW) {
@@ -289,9 +157,8 @@
   // Gắn vào thẻ Lộc Thánh
   const locAct = document.querySelector(".loc-card__actions");
   if (locAct) {
-    locAct.insertAdjacentHTML("beforeend", `<button class="btn btn--outline btn--small" id="locImg">📷 Tạo ảnh</button>${listenBtn("btn btn--outline btn--small")}`);
+    locAct.insertAdjacentHTML("beforeend", `<button class="btn btn--outline btn--small" id="locImg">📷 Tạo ảnh</button>`);
     $("locImg").addEventListener("click", (e) => shareVerse({ label: "Lộc Thánh", text: $("locVerse").textContent.replace(/[“”]/g, ""), ref: $("locRef").textContent, color: seasonHex() }, e.currentTarget));
-    locAct.querySelector(".listen-btn").addEventListener("click", (e) => speak(`${$("locVerse").textContent}. ${$("locRef").textContent.replace("x.", "xem")}. Nhân đức: ${$("locVirtue").textContent}. Việc làm: ${$("locAct").textContent}`, e.currentTarget));
   }
 
   // =======================================================
@@ -305,12 +172,6 @@
       <div class="word__actions">
         <a class="btn btn--gold btn--small" id="wOpen" target="_blank" rel="noopener">Đọc toàn văn <span class="btn__arrow">↗</span></a>
         <button class="btn btn--outline btn--small" id="wImg">📷 Tạo ảnh chia sẻ</button>
-        <button type="button" class="btn btn--outline btn--small" id="wListen">🔊 Nghe Lời Chúa</button>
-      </div>
-      <div class="word__player" id="wPlayer" hidden>
-        <button type="button" class="word__pp" id="wPP" aria-label="Phát / tạm dừng">⏸</button>
-        <div class="word__track"><div class="word__bar" id="wBar"><span id="wProg"></span></div>
-          <div class="word__meta"><span>Bản đọc chính thức · Vatican News</span><span id="wTime">0:00</span></div></div>
       </div>
       <p class="word__src">Tóm tắt từ <b>Vatican News tiếng Việt</b> · Bản dịch của Nhóm Phiên dịch Các Giờ Kinh Phụng vụ</p>
     </div>`);
@@ -348,41 +209,6 @@
       const v = VERSES[(today().getDate() + today().getMonth() * 31) % VERSES.length];
       shareVerse({ label: "Lời Chúa", text: v[0], ref: v[1], color: seasonHex() }, e.currentTarget);
     });
-    // Nghe bản đọc Lời Chúa chính thức của Vatican News (không đọc chữ trên màn hình)
-    const au = new Audio(); au.preload = "none";
-    const mmss = (t) => isFinite(t) ? `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}` : "–:––";
-    const ui = () => {
-      const playing = !au.paused && !au.ended;
-      $("wListen").innerHTML = playing ? "⏸ Tạm dừng" : (au.currentTime > 0 && !au.ended ? "▶ Nghe tiếp" : "🔊 Nghe Lời Chúa");
-      $("wListen").classList.toggle("is-speaking", playing);
-      $("wPP").textContent = playing ? "⏸" : "▶";
-      $("wProg").style.width = au.duration ? `${(au.currentTime / au.duration) * 100}%` : "0";
-      $("wTime").textContent = `${mmss(au.currentTime)} / ${mmss(au.duration)}`;
-    };
-    ["play", "pause", "ended", "timeupdate", "loadedmetadata"].forEach((ev) => au.addEventListener(ev, ui));
-    au.addEventListener("waiting", () => { $("wListen").innerHTML = "⏳ Đang tải…"; });
-    au.addEventListener("error", () => { if (!au.src) return; $("wPlayer").hidden = true; ui(); toast("Không phát được bản đọc – mở trang Vatican News để nghe"); });
-    window.chPauseWord = () => { if (!au.paused) au.pause(); };
-    const toggle = async () => {
-      if (!wordData || !wordData.audio) {
-        toast(wordData ? "Ngày này Vatican News chưa có bản đọc – mở trang toàn văn" : "Đang tải Lời Chúa, bạn thử lại sau giây lát");
-        if (wordData) window.open($("wOpen").href, "_blank", "noopener");
-        return;
-      }
-      if (au.src !== wordData.audio) { au.src = wordData.audio; au.currentTime = 0; }
-      if (au.paused) {
-        stopSpeak();
-        $("wPlayer").hidden = false;
-        if ("mediaSession" in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: `Lời Chúa – ${wordData.day || $("wDay").textContent}`, artist: "Vatican News tiếng Việt", album: "Catholic Hub" });
-        try { await au.play(); } catch (err) { if (err.name !== "AbortError") toast("Không phát được bản đọc – mở trang Vatican News để nghe"); }
-      } else au.pause();
-    };
-    $("wListen").addEventListener("click", toggle);
-    $("wPP").addEventListener("click", toggle);
-    $("wBar").addEventListener("click", (e) => { if (!au.duration) return; const r = e.currentTarget.getBoundingClientRect(); au.currentTime = ((e.clientX - r.left) / r.width) * au.duration; });
-    // Đổi ngày → dừng bản đọc cũ
-    new MutationObserver(() => { if (au.src && wordData && au.src !== wordData.audio) { au.pause(); au.removeAttribute("src"); au.load(); $("wPlayer").hidden = true; ui(); } })
-      .observe($("wDay"), { childList: true, characterData: true, subtree: true });
   }
 
   // =======================================================
@@ -466,7 +292,7 @@
       <div class="tool-nav"><button type="button" class="btn btn--outline btn--small" data-act="m-prev" ${mIdx ? "" : "disabled"}>‹ Lùi</button>
         <span class="tool-nav__n">${mIdx + 1}/${MSTEPS.length}</span>
         <button type="button" class="btn btn--gold btn--small" data-act="m-next">${mIdx === MSTEPS.length - 1 ? "Hoàn tất 🙏" : "Tiếp ›"}</button></div>
-      <div class="tool-row">${listenBtn("btn btn--outline btn--small")}<button type="button" class="btn btn--outline btn--small" data-act="m-reset">Bắt đầu lại</button></div>
+      <div class="tool-row"><button type="button" class="btn btn--outline btn--small" data-act="m-reset">Bắt đầu lại</button></div>
     </div>`;
   }
   function openMercy() {
@@ -494,7 +320,6 @@
       <div class="st__card">${card}</div>
       <div class="tool-nav"><button type="button" class="btn btn--outline btn--small" data-act="s-prev" ${sIdx < 0 ? "disabled" : ""}>‹ Chặng trước</button>
         <button type="button" class="btn btn--gold btn--small" data-act="s-next" ${sIdx >= STATIONS.length ? "disabled" : ""}>${sIdx < 0 ? "Bắt đầu" : sIdx === STATIONS.length - 1 ? "Kết thúc" : "Chặng sau ›"}</button></div>
-      <div class="tool-row">${listenBtn("btn btn--outline btn--small")}</div>
       <p class="tool-note">Suy niệm ngắn do Catholic Hub soạn. Đặc biệt nên đi Đàng Thánh Giá vào các ngày thứ Sáu Mùa Chay.</p>
     </div>`;
   }
@@ -776,13 +601,6 @@
       Notification.requestPermission().then((p) => { cfg.notify = p === "granted"; LS.set("ch-remind", cfg); scheduleNotifs(); rerender(remindHTML()); if (p === "granted") toast("Đã bật thông báo 🔔"); });
       return;
     }
-    // Nghe trong công cụ
-    if (a.classList.contains("listen-btn")) return;
-  });
-  bd.addEventListener("click", (e) => {
-    const b = e.target.closest(".listen-btn"); if (!b || !tool) return;
-    if (tool === "mercy") return speak(MSTEPS[mIdx].p, b);
-    if (tool === "stations") return speak(bd.querySelector(".st__card").innerText.replace(/℣\.|℟\./g, ""), b);
   });
   bd.addEventListener("keydown", (e) => { if (tool === "mercy" && (e.key === " " || e.key === "Enter") && e.target.closest(".mercy__card")) { e.preventDefault(); e.target.closest(".mercy__card").click(); } });
   bd.addEventListener("change", (e) => {
